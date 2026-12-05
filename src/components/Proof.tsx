@@ -1,38 +1,71 @@
-import type React from 'react'
 import { site } from '../data/site'
+import { works, imgSrc, imgSrcSet } from '../data/works'
 import { ArrowUpRight } from './Icons'
-import { Balloon } from './Manga'
 
-const AWARD_POST = 'https://www.instagram.com/felps_ink/p/DVdn472lq7D/'
-
+/**
+ * Faixa de reconhecimento como uma tira de dois quadros:
+ * a frase da bio como título de capa e, ao lado, a tatuagem premiada.
+ */
 export function Proof() {
-  const facts: [string, string, string][] = [
-    ['Premiado na Expo Tattoo Milênio', 'Gogeta vs Broly', AWARD_POST],
+  const award = works.find((w) => w.note?.startsWith('Premiado')) ?? works[3]
+  const cover = award.slides[0]
+  const links: [string, string, string][] = [
     [`${site.followers} seguidores`, `Instagram ${site.instagram.handle}`, site.instagram.url],
     ['Avaliações no Google', 'Ler ou deixar a sua', site.googleReviews],
   ]
   return (
     <section aria-label="Reconhecimento" className="mx-auto max-w-7xl px-4 sm:px-6">
-      <div className="grid border-2 border-paper lg:grid-cols-12">
-        <figure className="tone relative flex flex-col items-start justify-center gap-10 px-5 pt-10 pb-8 sm:px-8 lg:col-span-7 lg:px-12 lg:py-14" style={{ '--tone-alpha': 0.2 } as React.CSSProperties}>
-          <Balloon as="blockquote" tail="bottom-left" className="max-w-[24ch] font-display text-2xl leading-[1.2] font-extrabold tracking-[-0.01em] text-balance sm:text-3xl">
-            {site.bioClaim}.
-          </Balloon>
-          <figcaption className="caption ml-6">Bio do {site.instagram.handle}</figcaption>
+      <div className="proof-strip">
+        <figure className="proof-text">
+          <div className="ink">
+            <div className="ink-fill flex flex-col justify-between gap-10 bg-obsidian p-6 sm:p-8 lg:p-10">
+              <div>
+                <blockquote className="font-display text-[clamp(2.75rem,1.5rem+4.5vw,5.25rem)] leading-[0.88] font-extrabold tracking-[-0.02em] text-balance uppercase">
+                  {site.bioClaim}.
+                </blockquote>
+                <figcaption className="caption mt-4">Bio do {site.instagram.handle}</figcaption>
+              </div>
+              <ul className="flex flex-wrap gap-2">
+                {links.map(([title, sub, href]) => (
+                  <li key={title} className="w-full sm:w-auto">
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group flex flex-col gap-1 border border-paper/40 px-4 py-3 transition-colors hover:border-paper hover:bg-paper hover:text-obsidian"
+                    >
+                      <span>{title}</span>
+                      <span className="caption inline-flex items-center gap-1.5 group-hover:text-obsidian">
+                        {sub}
+                        <ArrowUpRight />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </figure>
-        <ul className="grid divide-y-2 divide-paper lg:grid-rows-3 border-t-2 border-paper lg:col-span-5 lg:border-t-0 lg:border-l-2">
-          {facts.map(([title, sub, href]) => (
-            <li key={title}>
-              <a href={href} target="_blank" rel="noreferrer" className="group flex h-full flex-col justify-center gap-1 px-5 py-5 transition-colors hover:bg-paper hover:text-obsidian sm:px-8">
-                <span className="text-lg">{title}</span>
-                <span className="caption inline-flex items-center gap-1.5 group-hover:text-obsidian">
-                  {sub}
-                  <ArrowUpRight />
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+
+        <a href={award.instagram} target="_blank" rel="noreferrer" className="proof-photo group" aria-label={`${award.title}, ${award.note}. Ver no Instagram`}>
+          <div className="ink">
+            <div className="ink-fill">
+              <img
+                src={imgSrc(cover)}
+                srcSet={imgSrcSet(cover)}
+                sizes="(min-width:1024px) 40vw, 100vw"
+                alt={`Tatuagem de ${award.title} (${award.series})`}
+                loading="lazy"
+                decoding="async"
+                className="size-full object-cover transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:scale-[1.02]"
+              />
+              <p className="narration absolute bottom-4 left-4 flex items-center gap-2 font-display text-xl leading-none font-extrabold uppercase">
+                Premiado na Expo Tattoo Milênio
+                <ArrowUpRight />
+              </p>
+            </div>
+          </div>
+        </a>
       </div>
     </section>
   )

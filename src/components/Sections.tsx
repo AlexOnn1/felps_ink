@@ -54,7 +54,7 @@ export function Process() {
             className="tone flex min-h-44 flex-col justify-between gap-6 border-2 border-paper p-4 sm:p-5"
             style={{ '--tone-alpha': tones[i] } as React.CSSProperties}
           >
-            <h3 className="narration self-start text-xl">
+            <h3 className="narration self-start text-2xl leading-none uppercase">
               <span className="mr-2 font-mono text-xs font-normal tabular-nums">{i + 1}</span>
               {title}
             </h3>
@@ -147,7 +147,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 pt-20 pb-10 sm:px-6 lg:pt-28">
         <div className="flex flex-col-reverse items-start gap-6 sm:flex-row sm:justify-between">
           <div>
-            <p className="font-display text-[clamp(3.5rem,2rem+7vw,8rem)] leading-none font-extrabold tracking-[-0.03em]">Continua...</p>
+            <p className="font-display text-[clamp(4rem,2rem+9vw,10rem)] leading-[0.85] font-extrabold tracking-[-0.02em] uppercase">Continua...</p>
             <p className="mt-4 text-xl text-muted">
               {site.agenda.open ? `Agenda de ${site.agenda.label.toLowerCase()} aberta. O próximo capítulo é o seu.` : 'Próximas datas pelo WhatsApp.'}
             </p>
