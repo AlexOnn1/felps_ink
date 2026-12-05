@@ -14,14 +14,13 @@ export function workCaption(work: Work, index?: number) {
 
 type Props = {
   work: Work
-  index?: number
   className?: string
   sizes?: string
   priority?: boolean
   onOpen?: () => void
 }
 
-export function Panel({ work, index, className = '', sizes, priority, onOpen }: Props) {
+export function Panel({ work, className = '', sizes, priority, onOpen }: Props) {
   const { ref, hidden } = useReveal<HTMLDivElement>()
   const label = work.title || `Tatuagem publicada em ${formatDate(work.date)}`
 

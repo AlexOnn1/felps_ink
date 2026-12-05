@@ -24,7 +24,7 @@ export function Hero() {
           Anime tattoo em Maceió.
         </h1>
         <p className="mt-4 max-w-md text-base leading-relaxed text-muted sm:text-lg">
-          Felps transforma o painel que você não esquece em tatuagem, com o traço e o contraste do mangá original.
+          Especialista em anime e mangá. Traço fino, contraste de nanquim e o personagem que você escolher, do rascunho à pele cicatrizada.
         </p>
         <div className="mt-6 flex flex-col gap-2 sm:flex-row">
           <a href="#orcamento" className="btn btn-primary w-full sm:w-auto">Montar orçamento</a>
