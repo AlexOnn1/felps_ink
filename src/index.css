@@ -89,7 +89,8 @@
     min-height: 3rem;
     padding: 0 1.25rem;
     border-radius: var(--radius-panel);
-    font-weight: 500;
+    font-weight: 600;
+    line-height: 1.4;
     transition: transform 160ms var(--ease-out-quint), background-color 160ms var(--ease-out-quint), border-color 160ms var(--ease-out-quint);
   }
   .btn:active { transform: scale(0.97); }
@@ -114,14 +115,14 @@
 
   /* Escala tipográfica: display editorial, títulos de seção. */
   .text-display {
-    font-size: clamp(3.75rem, 2rem + 7vw, 7.5rem);
-    line-height: 0.88;
+    font-size: clamp(4rem, 2.5rem + 6.5vw, 8rem);
+    line-height: 1;
     letter-spacing: -0.02em;
-    text-transform: uppercase;
   }
   .text-section {
-    font-size: clamp(2.75rem, 2rem + 3vw, 4.5rem);
-    line-height: 0.92;
+    font-size: clamp(2.5rem, 1.75rem + 3.5vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
   }
 
   /* Página de mangá do hero: calha em diagonal entre o painel grande e a coluna. */
@@ -149,6 +150,14 @@
     clip-path: var(--poly);
   }
 
+  /* Rótulo de campo / navegação: Geist 500. */
+  .label {
+    font-size: 0.875rem;
+    line-height: 1.45;
+    font-weight: 500;
+  }
+  @media (min-width: 1024px) { .label { font-size: 0.9375rem; } }
+
   /* Faixa de reconhecimento: dois quadros com calha inclinada. */
   .proof-strip { display: grid; }
   .proof-text .ink { position: relative; inset: auto; padding: var(--frame); }
@@ -164,18 +173,17 @@
   /* Página: área com proporção de página de mangá e número no rodapé. */
   .page {
     position: relative;
-    display: grid;
-    gap: 0;
-    aspect-ratio: 5 / 7;
-    padding-bottom: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
   }
+  .page > .page-grid { aspect-ratio: 5 / 7; height: auto; }
   .page-grid {
     display: grid;
     height: 100%;
   }
   .folio {
-    position: absolute;
-    bottom: 0;
+    font-weight: 500;
   }
 
   /* Lombada do capítulo: texto vertical na margem. */
@@ -218,6 +226,7 @@
   .tail-bottom-left::after { left: 18%; bottom: -1.6rem; clip-path: polygon(0 0, 100% 0, 10% 100%); }
   .tail-bottom-right::after { right: 18%; bottom: -1.6rem; clip-path: polygon(0 0, 100% 0, 90% 100%); }
   .balloon-oval.tail-bottom-left::after { left: 28%; bottom: -1.35rem; }
+  .tail-left::after { left: -1.5rem; top: 1.5rem; width: 1.75rem; height: 1.25rem; clip-path: polygon(100% 0, 100% 100%, 0 20%); }
   .tail-top-left::after { left: 18%; top: -1.6rem; clip-path: polygon(0 100%, 100% 100%, 10% 0); }
 
   /* Caixa de narração: retangular, como no mangá. */

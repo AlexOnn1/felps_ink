@@ -20,7 +20,7 @@ export function Proof() {
           <div className="ink">
             <div className="ink-fill flex flex-col justify-between gap-10 bg-obsidian p-6 sm:p-8 lg:p-10">
               <div>
-                <blockquote className="font-display text-[clamp(2.75rem,1.5rem+4.5vw,5.25rem)] leading-[0.88] font-extrabold tracking-[-0.02em] text-balance uppercase">
+                <blockquote className="font-display text-[clamp(2.75rem,1.5rem+4.5vw,5.25rem)] leading-[0.95] font-extrabold tracking-[-0.02em] text-balance">
                   {site.bioClaim}.
                 </blockquote>
                 <figcaption className="caption mt-4">Bio do {site.instagram.handle}</figcaption>
@@ -59,7 +59,7 @@ export function Proof() {
                 decoding="async"
                 className="size-full object-cover transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:scale-[1.02]"
               />
-              <p className="narration absolute bottom-4 left-4 flex items-center gap-2 font-display text-xl leading-none font-extrabold uppercase">
+              <p className="narration absolute bottom-4 left-4 flex items-center gap-2 text-base font-semibold">
                 Premiado na Expo Tattoo Milênio
                 <ArrowUpRight />
               </p>

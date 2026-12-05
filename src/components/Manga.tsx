@@ -27,10 +27,10 @@ export function cornerVars(c: Corners = {}): CSSProperties {
 }
 
 /** Lombada vertical com o número e o nome do capítulo. */
-export function Spine({ n, title }: { n: number; title: string }) {
+export function Spine({ n }: { n: number }) {
   return (
     <p aria-hidden className="spine caption">
-      Cap. {n} <span className="text-paper">{title}</span>
+      Cap. {String(n).padStart(2, '0')}
     </p>
   )
 }
@@ -38,7 +38,7 @@ export function Spine({ n, title }: { n: number; title: string }) {
 /** Número de página no canto externo, como num tankōbon. */
 export function Folio({ n, side = 'right' }: { n: number; side?: 'left' | 'right' }) {
   return (
-    <span aria-hidden className={`folio caption ${side === 'left' ? 'left-0' : 'right-0'}`}>
+    <span aria-hidden className={`folio caption shrink-0 ${side === 'left' ? 'order-first' : 'order-last'}`}>
       {String(n).padStart(3, '0')}
     </span>
   )
@@ -70,7 +70,7 @@ export function SpeedLines({ cx = 30, cy = 55, count = 90, className = '' }: { c
 /** Balão de fala com rabicho. `tail` define de onde sai o rabicho. */
 export function Balloon({ children, tail = 'bottom-left', shape = 'oval', className = '', as: Tag = 'div' }: {
   children: ReactNode
-  tail?: 'bottom-left' | 'bottom-right' | 'top-left'
+  tail?: 'bottom-left' | 'bottom-right' | 'top-left' | 'left'
   shape?: 'oval' | 'box'
   className?: string
   as?: 'div' | 'blockquote' | 'pre'

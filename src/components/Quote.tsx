@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useState } from 'react'
 import { site, whatsappLink } from '../data/site'
 import { ArrowRight } from './Icons'
 import { Balloon, Spine } from './Manga'
@@ -11,10 +11,10 @@ function Choice({ name, options, value, onChange, legend }: {
 }) {
   return (
     <fieldset>
-      <legend className="caption mb-2.5 text-paper">{legend}</legend>
+      <legend className="label mb-2.5">{legend}</legend>
       <div className="flex flex-wrap gap-1.5">
         {options.map((o) => (
-          <label key={o} className="caption cursor-pointer border border-line px-3 py-2.5 transition-colors hover:text-paper has-checked:border-paper has-checked:bg-paper has-checked:text-obsidian has-focus-visible:outline has-focus-visible:outline-paper">
+          <label key={o} className="label cursor-pointer border border-line px-3.5 py-2.5 text-muted transition-colors hover:text-paper has-checked:border-paper has-checked:bg-paper has-checked:text-obsidian has-focus-visible:outline has-focus-visible:outline-paper">
             <input type="radio" name={name} value={o} checked={value === o} onChange={() => onChange(o)} className="sr-only" />
             {o}
           </label>
@@ -30,6 +30,11 @@ export function Quote() {
   const [part, setPart] = useState('Antebraço')
   const [size, setSize] = useState(15)
   const ideaId = useId()
+  useEffect(() => {
+    const onRef = (e: Event) => setIdea((e as CustomEvent<string>).detail)
+    window.addEventListener('felps:reference', onRef)
+    return () => window.removeEventListener('felps:reference', onRef)
+  }, [])
   const sizeId = useId()
 
   const message = useMemo(() => [
@@ -43,19 +48,19 @@ export function Quote() {
   return (
     <section id="orcamento" aria-labelledby="orcamento-title" className="border-t border-line bg-surface">
       <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:py-28">
-        <Spine n={4} title="Orçamento" />
+        <Spine n={5} />
         <div className="lg:col-span-4">
           <h2 id="orcamento-title" className="text-section">Monte seu orçamento</h2>
           <p className="mt-4 max-w-sm leading-relaxed text-muted">
             O valor depende do tamanho, do nível de detalhe e do local do corpo. Escolha as opções e a mensagem já chega pronta no WhatsApp.
           </p>
-          <p className="caption mt-6">Agendamentos também pelo {site.booking.handle}</p>
+          <p className="mt-6 text-sm text-muted">Agendamentos também pelo {site.booking.handle}</p>
         </div>
 
         <form className="grid gap-7 lg:col-span-5" onSubmit={(e) => e.preventDefault()}>
           <Choice name="estilo" legend="Estilo" options={styles} value={style} onChange={setStyle} />
           <div>
-            <label htmlFor={ideaId} className="caption mb-2.5 block text-paper">Personagem ou ideia</label>
+            <label htmlFor={ideaId} className="label mb-2.5 block">Personagem ou ideia</label>
             <input
               id={ideaId}
               value={idea}
@@ -67,7 +72,7 @@ export function Quote() {
           <Choice name="local" legend="Parte do corpo" options={parts} value={part} onChange={setPart} />
           <div>
             <div className="mb-2.5 flex items-baseline justify-between">
-              <label htmlFor={sizeId} className="caption text-paper">Tamanho</label>
+              <label htmlFor={sizeId} className="label">Tamanho</label>
               <output htmlFor={sizeId} className="caption text-paper">{size} cm</output>
             </div>
             <input
@@ -84,7 +89,7 @@ export function Quote() {
         </form>
 
         <div className="flex flex-col lg:col-span-3">
-          <p className="caption mb-2.5 text-paper">Prévia da mensagem</p>
+          <p className="label mb-2.5">Prévia da mensagem</p>
           <Balloon as="pre" shape="box" tail="bottom-right" className="flex-1 font-sans text-[0.9375rem] leading-relaxed whitespace-pre-wrap">{message}</Balloon>
           <a href={whatsappLink(message)} target="_blank" rel="noreferrer" className="btn btn-primary mt-10 w-full">
             Enviar no WhatsApp

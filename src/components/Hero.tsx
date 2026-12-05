@@ -20,7 +20,7 @@ export function Hero() {
           <SpeedLines cx={62} cy={34} count={110} className="text-paper/[0.09]" />
           <div className="relative">
             {site.agenda.open && (
-              <p className="narration caption mb-6 !text-obsidian">Agenda de {site.agenda.label.toLowerCase()} aberta</p>
+              <p className="narration label mb-6">Agenda de {site.agenda.label.toLowerCase()} aberta</p>
             )}
             <h1 id="hero-title" className="text-display">
               Anime tattoo

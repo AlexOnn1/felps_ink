@@ -5,7 +5,7 @@ export function Header() {
         <a href="#topo" className="font-display text-2xl leading-none font-extrabold tracking-[-0.02em] uppercase">
           FELPS INK
         </a>
-        <nav aria-label="Principal" className="flex items-center gap-6 text-sm">
+        <nav aria-label="Principal" className="label flex items-center gap-6">
           <a href="#galeria" className="hidden text-muted hover:text-paper sm:inline">Galeria</a>
           <a href="#processo" className="hidden text-muted hover:text-paper sm:inline">Processo</a>
           <a href="#cuidados" className="hidden text-muted hover:text-paper md:inline">Cuidados</a>

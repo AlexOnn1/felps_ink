@@ -63,4 +63,15 @@ export const works: Work[] = [
 
 // Depoimentos reais (comentários de clientes ou avaliações do Google), com fonte.
 // Vazio de propósito: a seção some até existir conteúdo verdadeiro.
-export const testimonials: { quote: string; author: string; source: string }[] = []
+/**
+ * Comentários públicos dos próprios clientes nos posts das suas tatuagens (Instagram, lidos em 05/12/2026).
+ * Texto mantido como escrito; só emojis e menções foram retirados. Nome = primeiro nome citado na legenda do Felps.
+ * Antes de lançar, vale o Felps confirmar com cada cliente.
+ */
+export type Testimonial = { quote: string; author: string; workId: string; url: string }
+export const testimonials: Testimonial[] = [
+  { quote: 'Obrigado por representar tão bem o Amor e as lembranças felizes que eu tinha com ele. Você é o melhor!', author: 'Pedro', workId: 'DVRzBddEUTr', url: ig('p/DVRzBddEUTr') },
+  { quote: 'Não tem palavra certa pra demonstrar o nível de satisfação irmão. Foda demais!!', author: 'Lucas', workId: 'DOMBW1OEbnW', url: ig('p/DOMBW1OEbnW') },
+  { quote: 'Insano mano, a tattoo mais elogiada obrigado irmão qualidade nota 1.000000000 você é o melhor', author: 'Marcello', workId: 'DUQunUBkRzF', url: ig('p/DUQunUBkRzF') },
+  { quote: 'As 17h mais rápidas da minha vida, até cochilo deu pra tirar', author: 'Gaba', workId: 'DVdn472lq7D', url: ig('p/DVdn472lq7D') },
+]

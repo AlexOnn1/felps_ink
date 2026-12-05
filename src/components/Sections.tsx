@@ -3,7 +3,7 @@ import { testimonials, works } from '../data/works'
 import { Panel } from './Panel'
 import type React from 'react'
 import { ArrowRight, Plus } from './Icons'
-import { Spine } from './Manga'
+import { Balloon, Spine } from './Manga'
 
 export function Healed() {
   const shown = works.filter((w) => w.healed).slice(0, 3)
@@ -40,7 +40,7 @@ const tones = [0.07, 0.12, 0.18, 0.26]
 export function Process() {
   return (
     <section id="processo" aria-labelledby="processo-title" className="relative mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:py-28">
-      <Spine n={2} title="Processo" />
+      <Spine n={2} />
       <div className="lg:col-span-5">
         <div className="lg:sticky lg:top-24">
           <h2 id="processo-title" className="text-section max-w-[12ch]">Do pedido à pele</h2>
@@ -54,7 +54,7 @@ export function Process() {
             className="tone flex min-h-44 flex-col justify-between gap-6 border-2 border-paper p-4 sm:p-5"
             style={{ '--tone-alpha': tones[i] } as React.CSSProperties}
           >
-            <h3 className="narration self-start text-2xl leading-none uppercase">
+            <h3 className="narration self-start text-2xl leading-none">
               <span className="mr-2 font-mono text-xs font-normal tabular-nums">{i + 1}</span>
               {title}
             </h3>
@@ -66,20 +66,40 @@ export function Process() {
   )
 }
 
+/** Prova social: o cliente fala, em balão, ao lado do quadro com a tatuagem dele. */
 export function Testimonials() {
   if (!testimonials.length) return null
   return (
-    <section aria-labelledby="dep-title" className="border-t border-line">
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
-        <h2 id="dep-title" className="text-section">Quem já tatuou</h2>
-        <div className="mt-10 grid gap-px bg-line md:grid-cols-3">
-          {testimonials.map((t) => (
-            <figure key={t.author} className="bg-obsidian p-6">
-              <blockquote className="font-display text-xl leading-snug">“{t.quote}”</blockquote>
-              <figcaption className="caption mt-4">{t.author} · {t.source}</figcaption>
-            </figure>
-          ))}
-        </div>
+    <section id="clientes" aria-labelledby="clientes-title" className="border-t border-line">
+      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
+        <Spine n={3} />
+        <h2 id="clientes-title" className="text-section max-w-[14ch]">Quem já tatuou</h2>
+        <p className="mt-4 max-w-md leading-relaxed text-muted">Comentários dos próprios clientes nos posts das suas tatuagens.</p>
+        <ul className="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2">
+          {testimonials.map((t) => {
+            const work = works.find((w) => w.id === t.workId)
+            return (
+              <li key={t.workId}>
+                <figure className="grid grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] items-start gap-5 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:items-center sm:gap-6">
+                  {work && <Panel work={work} className="aspect-[4/5]" sizes="(min-width:768px) 20vw, 40vw" />}
+                  <div>
+                    <Balloon as="blockquote" shape="box" tail="left" className="!px-4 !py-3 text-base leading-snug font-medium sm:!px-6 sm:!py-5 sm:text-[1.0625rem]">
+                      {t.quote}
+                    </Balloon>
+                    <figcaption className="mt-4 text-sm leading-normal">
+                      <span className="font-semibold">{t.author}</span>
+                      <span className="text-muted">, cliente do {work?.title ?? 'post'}</span>
+                      <br />
+                      <a href={t.url} target="_blank" rel="noreferrer" className="link-quiet inline-flex items-center gap-1">
+                        Ver no Instagram
+                      </a>
+                    </figcaption>
+                  </div>
+                </figure>
+              </li>
+            )
+          })}
+        </ul>
       </div>
     </section>
   )
@@ -89,7 +109,7 @@ export function About() {
   return (
     <section id="sobre" aria-labelledby="sobre-title" className="border-t border-line">
       <div className="relative mx-auto grid max-w-7xl gap-8 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:py-28">
-        <Spine n={3} title="Felps" />
+        <Spine n={4} />
         <h2 id="sobre-title" className="text-section lg:col-span-4">Felps</h2>
         <div className="space-y-4 leading-relaxed text-muted lg:col-span-5">
           <p>
@@ -116,16 +136,16 @@ export function Care() {
   return (
     <section id="cuidados" aria-labelledby="cuidados-title" className="border-t border-line">
       <div className="relative mx-auto grid max-w-7xl gap-8 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:py-28">
-        <Spine n={5} title="Cuidados" />
+        <Spine n={6} />
         <h2 id="cuidados-title" className="text-section lg:col-span-4">Dúvidas e cuidados</h2>
         <div className="border-t border-line lg:col-span-8">
           {faq.map(([q, a]) => (
             <details key={q} className="group border-b border-line">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold tracking-[-0.015em] [&::-webkit-details-marker]:hidden">
                 {q}
                 <Plus className="size-4 shrink-0 text-muted transition-transform duration-200 ease-[var(--ease-out-quint)] group-open:rotate-45" />
               </summary>
-              <p className="max-w-prose pb-5 leading-relaxed text-muted">{a}</p>
+              <p className="max-w-[62ch] -mt-1 pb-6 leading-relaxed text-muted">{a}</p>
             </details>
           ))}
         </div>
@@ -147,7 +167,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 pt-20 pb-10 sm:px-6 lg:pt-28">
         <div className="flex flex-col-reverse items-start gap-6 sm:flex-row sm:justify-between">
           <div>
-            <p className="font-display text-[clamp(4rem,2rem+9vw,10rem)] leading-[0.85] font-extrabold tracking-[-0.02em] uppercase">Continua...</p>
+            <p className="font-display text-[clamp(4rem,2rem+9vw,10rem)] leading-[0.9] font-extrabold tracking-[-0.02em]">Continua...</p>
             <p className="mt-4 text-xl text-muted">
               {site.agenda.open ? `Agenda de ${site.agenda.label.toLowerCase()} aberta. O próximo capítulo é o seu.` : 'Próximas datas pelo WhatsApp.'}
             </p>

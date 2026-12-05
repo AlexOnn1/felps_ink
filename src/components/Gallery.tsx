@@ -49,9 +49,12 @@ export function Gallery() {
 
   return (
     <section id="galeria" aria-labelledby="galeria-title" className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
-      <Spine n={1} title="Galeria" />
+      <Spine n={1} />
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <h2 id="galeria-title" className="text-section">Galeria</h2>
+        <div>
+          <h2 id="galeria-title" className="text-section">Galeria</h2>
+          <p className="caption mt-2">{String(list.length).padStart(2, '0')} / {String(works.length).padStart(2, '0')} trabalhos</p>
+        </div>
         <div role="group" aria-label="Filtrar por estilo" className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
           {filters.map((f) => (
             <button
@@ -59,7 +62,7 @@ export function Gallery() {
               type="button"
               aria-pressed={filter === f.id}
               onClick={() => withTransition(() => setFilter(f.id))}
-              className="caption shrink-0 border border-line px-3 py-2 transition-colors hover:text-paper aria-pressed:border-paper aria-pressed:text-paper"
+              className="label shrink-0 border border-line px-3.5 py-2 text-muted transition-colors hover:text-paper aria-pressed:border-paper aria-pressed:text-paper"
             >
               {filter === f.id && <span aria-hidden className="mr-1.5 inline-block h-px w-2.5 bg-crimson align-middle" />}
               {f.label}
@@ -84,10 +87,17 @@ export function Gallery() {
                 onOpen={(w) => withTransition(() => setOpen(w))}
                 transitionFor={(w) => (open?.id === w.id ? undefined : `work-${w.id}`)}
               />
-              <p className={`caption absolute bottom-0 truncate ${p % 2 ? 'right-12 left-0 text-left' : 'right-0 left-12 text-right'}`}>
-                {page.works.map((w) => w.title).join(' / ')}
-              </p>
-              <Folio n={p + 1} side={p % 2 ? 'right' : 'left'} />
+              <div className="flex items-start gap-4">
+                <ul className="grid flex-1 grid-cols-3 gap-3">
+                  {page.works.map((w) => (
+                    <li key={w.id} className="min-w-0">
+                      <p className="text-sm leading-snug font-semibold tracking-[-0.015em]">{w.title}</p>
+                      <p className="mt-0.5 text-sm leading-snug text-muted">{[w.series, w.bodyPart].filter(Boolean).join(' · ')}</p>
+                    </li>
+                  ))}
+                </ul>
+                <Folio n={p + 1} side={p % 2 ? 'right' : 'left'} />
+              </div>
             </li>
           ))}
         </ol>
@@ -96,6 +106,12 @@ export function Gallery() {
       {open && <Lightbox work={open} onClose={() => withTransition(() => setOpen(null))} />}
     </section>
   )
+}
+
+/** Leva a tatuagem do lightbox para o campo "Personagem ou ideia" do orçamento. */
+function useAsReference(work: Work) {
+  window.dispatchEvent(new CustomEvent('felps:reference', { detail: `Referência do portfólio: ${work.title} (${work.series})` }))
+  requestAnimationFrame(() => document.getElementById('orcamento')?.scrollIntoView({ behavior: 'smooth' }))
 }
 
 function Lightbox({ work, onClose }: { work: Work; onClose: () => void }) {
@@ -157,8 +173,9 @@ function Lightbox({ work, onClose }: { work: Work; onClose: () => void }) {
               </div>
             ))}
           </dl>
-          <div className="mt-auto flex gap-2 pt-6">
-            <a href={work.instagram} target="_blank" rel="noreferrer" className="btn btn-ghost flex-1 text-sm">Ver no Instagram</a>
+          <div className="mt-auto flex flex-wrap gap-2 pt-6">
+            <button type="button" onClick={() => { useAsReference(work); onClose() }} className="btn btn-primary flex-1 text-sm">Usar como referência</button>
+            <a href={work.instagram} target="_blank" rel="noreferrer" className="btn btn-ghost text-sm">Instagram</a>
             <button type="button" onClick={onClose} autoFocus className="btn btn-ghost text-sm">Fechar</button>
           </div>
         </div>
