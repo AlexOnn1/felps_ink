@@ -1,6 +1,8 @@
+import type React from 'react'
 import type { Work } from '../data/works'
 import { imgSrc, imgSrcSet, styleLabel } from '../data/works'
 import { useReveal } from './useReveal'
+import { cornerVars, type Corners } from './Manga'
 
 export function workCaption(work: Work, index?: number) {
   const parts = [
@@ -20,9 +22,12 @@ type Props = {
   onOpen?: () => void
   /** Nome da view transition; some quando o lightbox deste trabalho está aberto. */
   transitionName?: string
+  /** Recortes dos cantos (calhas inclinadas). */
+  corners?: Corners
+  style?: React.CSSProperties
 }
 
-export function Panel({ work, className = '', sizes = '50vw', priority, onOpen, transitionName }: Props) {
+export function Panel({ work, className = '', sizes = '50vw', priority, onOpen, transitionName, corners, style }: Props) {
   const { ref, hidden } = useReveal<HTMLDivElement>()
   const cover = work.slides[0]
   const label = `Tatuagem de ${work.title} (${work.series})`
@@ -41,19 +46,18 @@ export function Panel({ work, className = '', sizes = '50vw', priority, onOpen, 
   )
 
   return (
-    <div
-      ref={ref}
-      data-hidden={hidden}
-      className={`wipe panel group ${className}`}
-      style={{ viewTransitionName: transitionName }}
-    >
-      {onOpen ? (
-        <button type="button" onClick={onOpen} className="block size-full cursor-zoom-in" aria-label={`Ampliar: ${label}`}>
-          {body}
-        </button>
-      ) : (
-        body
-      )}
+    <div ref={ref} data-hidden={hidden} className={`wipe relative ${className}`} style={style}>
+      <div className="ink group" style={{ ...cornerVars(corners), viewTransitionName: transitionName }}>
+        <div className="ink-fill">
+          {onOpen ? (
+            <button type="button" onClick={onOpen} className="block size-full cursor-zoom-in" aria-label={`Ampliar: ${label}`}>
+              {body}
+            </button>
+          ) : (
+            body
+          )}
+        </div>
+      </div>
     </div>
   )
 }

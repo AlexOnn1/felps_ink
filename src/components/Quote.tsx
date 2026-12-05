@@ -1,6 +1,7 @@
 import { useId, useMemo, useState } from 'react'
 import { site, whatsappLink } from '../data/site'
 import { ArrowRight } from './Icons'
+import { Balloon, Spine } from './Manga'
 
 const styles = ['Anime', 'Black & Grey', 'Fineline', 'Ainda não sei']
 const parts = ['Antebraço', 'Braço', 'Perna', 'Panturrilha', 'Costas', 'Costela', 'Outro']
@@ -41,7 +42,8 @@ export function Quote() {
 
   return (
     <section id="orcamento" aria-labelledby="orcamento-title" className="border-t border-line bg-surface">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:py-28">
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:py-28">
+        <Spine n={4} title="Orçamento" />
         <div className="lg:col-span-4">
           <h2 id="orcamento-title" className="text-section">Monte seu orçamento</h2>
           <p className="mt-4 max-w-sm leading-relaxed text-muted">
@@ -83,8 +85,8 @@ export function Quote() {
 
         <div className="flex flex-col lg:col-span-3">
           <p className="caption mb-2.5 text-paper">Prévia da mensagem</p>
-          <pre className="flex-1 whitespace-pre-wrap border border-line bg-obsidian p-4 font-sans text-sm leading-relaxed text-muted">{message}</pre>
-          <a href={whatsappLink(message)} target="_blank" rel="noreferrer" className="btn btn-primary mt-3 w-full">
+          <Balloon as="pre" shape="box" tail="bottom-right" className="flex-1 font-sans text-[0.9375rem] leading-relaxed whitespace-pre-wrap">{message}</Balloon>
+          <a href={whatsappLink(message)} target="_blank" rel="noreferrer" className="btn btn-primary mt-10 w-full">
             Enviar no WhatsApp
             <ArrowRight />
           </a>

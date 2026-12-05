@@ -125,34 +125,113 @@
   }
 
   /* Página de mangá do hero: calha em diagonal entre o painel grande e a coluna. */
-  .manga-page {
-    --slant: 1.75rem;
-    --gutter: 6px;
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    gap: var(--gutter);
-  }
-  .manga-page > .manga-main {
-    grid-row: span 2;
-    aspect-ratio: 4 / 5;
-    clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
-    border: 0;
-  }
-  .manga-page > .manga-top,
-  .manga-page > .manga-bottom {
-    position: relative;
-    min-height: 0;
-    margin-left: calc(-1 * var(--slant));
-    border: 0;
-  }
-  .manga-page > .manga-top img,
-  .manga-page > .manga-bottom img {
+  /* ---------- Linguagem de mangá ---------- */
+
+  /* Quadro com moldura de nanquim (negativo: traço claro sobre página preta). */
+  .ink {
+    --frame: 2px;
+    --poly: polygon(
+      var(--tlx, 0px) var(--tly, 0px),
+      calc(100% - var(--trx, 0px)) var(--try, 0px),
+      calc(100% - var(--brx, 0px)) calc(100% - var(--bry, 0px)),
+      var(--blx, 0px) calc(100% - var(--bly, 0px))
+    );
     position: absolute;
     inset: 0;
+    background: var(--color-paper);
+    clip-path: var(--poly);
   }
-  .manga-page > .manga-top { clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, calc(var(--slant) / 2) 100%); }
-  .manga-page > .manga-bottom { clip-path: polygon(calc(var(--slant) / 2) 0, 100% 0, 100% 100%, 0 100%); }
+  .ink-fill {
+    position: absolute;
+    inset: var(--frame);
+    overflow: hidden;
+    background: var(--color-surface);
+    clip-path: var(--poly);
+  }
+
+  /* Página: área com proporção de página de mangá e número no rodapé. */
+  .page {
+    position: relative;
+    display: grid;
+    gap: 0;
+    aspect-ratio: 5 / 7;
+    padding-bottom: 1.75rem;
+  }
+  .page-grid {
+    display: grid;
+    height: 100%;
+  }
+  .folio {
+    position: absolute;
+    bottom: 0;
+  }
+
+  /* Lombada do capítulo: texto vertical na margem. */
+  .spine {
+    display: none;
+  }
+  @media (min-width: 1280px) {
+    .spine {
+      display: block;
+      position: absolute;
+      top: 5.5rem;
+      left: -2.75rem;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+    }
+  }
+
+  /* Retícula (screentone): pontos de meio-tom, densidade por variável. */
+  .tone {
+    background-image: radial-gradient(circle at center, rgb(242 238 231 / var(--tone-alpha, 0.16)) var(--tone-dot, 0.9px), transparent calc(var(--tone-dot, 0.9px) + 0.4px));
+    background-size: var(--tone-step, 6px) var(--tone-step, 6px);
+  }
+
+  /* Balão de fala: papel de mangá, texto em nanquim. */
+  .balloon {
+    position: relative;
+    background: var(--color-paper);
+    color: var(--color-obsidian);
+  }
+  .balloon-oval { border-radius: 50%; padding: 2.25rem 2.75rem; text-align: center; }
+  .balloon-box { border-radius: 1.75rem; padding: 1.25rem 1.5rem; }
+  .balloon::after {
+    content: "";
+    position: absolute;
+    width: 1.75rem;
+    height: 2rem;
+    background: inherit;
+  }
+  .tail-bottom-left::after { left: 18%; bottom: -1.6rem; clip-path: polygon(0 0, 100% 0, 10% 100%); }
+  .tail-bottom-right::after { right: 18%; bottom: -1.6rem; clip-path: polygon(0 0, 100% 0, 90% 100%); }
+  .balloon-oval.tail-bottom-left::after { left: 28%; bottom: -1.35rem; }
+  .tail-top-left::after { left: 18%; top: -1.6rem; clip-path: polygon(0 100%, 100% 100%, 10% 0); }
+
+  /* Caixa de narração: retangular, como no mangá. */
+  .narration {
+    display: inline-block;
+    background: var(--color-paper);
+    color: var(--color-obsidian);
+    padding: 0.5rem 0.75rem;
+  }
+
+  /* Carimbo (hanko) em vermelho: a assinatura. */
+  .hanko {
+    display: inline-grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border: 2px solid var(--color-crimson);
+    color: var(--color-crimson);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.95rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-align: center;
+    transform: rotate(-4deg);
+  }
 
   .btn-ghost {
     border: 1px solid var(--color-line-strong);

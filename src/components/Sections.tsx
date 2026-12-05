@@ -1,7 +1,9 @@
 import { site } from '../data/site'
 import { testimonials, works } from '../data/works'
 import { Panel } from './Panel'
+import type React from 'react'
 import { ArrowRight, Plus } from './Icons'
+import { Spine } from './Manga'
 
 export function Healed() {
   const shown = works.filter((w) => w.healed).slice(0, 3)
@@ -32,23 +34,34 @@ const steps = [
   ['Cicatrização', 'Você leva as orientações de cuidado e pode mandar foto para acompanhamento.'],
 ]
 
+const tones = [0.07, 0.12, 0.18, 0.26]
+
+/** Processo como 4-koma: quatro quadros lidos de cima para baixo, a retícula escurecendo a cada passo. */
 export function Process() {
   return (
-    <section id="processo" aria-labelledby="processo-title" className="border-t border-line">
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
-        <h2 id="processo-title" className="text-section max-w-[14ch]">Do pedido à pele</h2>
-        <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line">
-          {steps.map(([title, text], i) => (
-            <li key={title} className="flex gap-4 lg:flex-col lg:gap-6 lg:px-6 lg:first:pl-0">
-              <span aria-hidden className="font-display text-5xl leading-none font-extrabold text-paper/25 tabular-nums">{i + 1}</span>
-              <div>
-                <h3 className="text-2xl">{title}</h3>
-                <p className="mt-2 max-w-[32ch] leading-relaxed text-muted">{text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+    <section id="processo" aria-labelledby="processo-title" className="relative mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:py-28">
+      <Spine n={2} title="Processo" />
+      <div className="lg:col-span-5">
+        <div className="lg:sticky lg:top-24">
+          <h2 id="processo-title" className="text-section max-w-[12ch]">Do pedido à pele</h2>
+          <p className="mt-4 max-w-sm leading-relaxed text-muted">Quatro quadros, do primeiro contato até a pele fechada.</p>
+        </div>
       </div>
+      <ol className="grid gap-2 lg:col-span-6 lg:col-start-7">
+        {steps.map(([title, text], i) => (
+          <li
+            key={title}
+            className="tone flex min-h-44 flex-col justify-between gap-6 border-2 border-paper p-4 sm:p-5"
+            style={{ '--tone-alpha': tones[i] } as React.CSSProperties}
+          >
+            <h3 className="narration self-start text-xl">
+              <span className="mr-2 font-mono text-xs font-normal tabular-nums">{i + 1}</span>
+              {title}
+            </h3>
+            <p className="max-w-[34ch] self-end border border-paper/40 bg-obsidian px-3.5 py-3 leading-relaxed text-paper/90">{text}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }
@@ -75,7 +88,8 @@ export function Testimonials() {
 export function About() {
   return (
     <section id="sobre" aria-labelledby="sobre-title" className="border-t border-line">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:py-28">
+      <div className="relative mx-auto grid max-w-7xl gap-8 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:py-28">
+        <Spine n={3} title="Felps" />
         <h2 id="sobre-title" className="text-section lg:col-span-4">Felps</h2>
         <div className="space-y-4 leading-relaxed text-muted lg:col-span-5">
           <p>
@@ -101,7 +115,8 @@ const faq = [
 export function Care() {
   return (
     <section id="cuidados" aria-labelledby="cuidados-title" className="border-t border-line">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:py-28">
+      <div className="relative mx-auto grid max-w-7xl gap-8 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:py-28">
+        <Spine n={5} title="Cuidados" />
         <h2 id="cuidados-title" className="text-section lg:col-span-4">Dúvidas e cuidados</h2>
         <div className="border-t border-line lg:col-span-8">
           {faq.map(([q, a]) => (
@@ -130,9 +145,15 @@ export function Footer() {
   return (
     <footer className="border-t border-line">
       <div className="mx-auto max-w-7xl px-4 pt-20 pb-10 sm:px-6 lg:pt-28">
-        <p className="text-section max-w-[16ch] font-display font-extrabold">
-          {site.agenda.open ? `Agenda de ${site.agenda.label.toLowerCase()} aberta.` : 'Próximas datas pelo WhatsApp.'}
-        </p>
+        <div className="flex flex-col-reverse items-start gap-6 sm:flex-row sm:justify-between">
+          <div>
+            <p className="font-display text-[clamp(3.5rem,2rem+7vw,8rem)] leading-none font-extrabold tracking-[-0.03em]">Continua...</p>
+            <p className="mt-4 text-xl text-muted">
+              {site.agenda.open ? `Agenda de ${site.agenda.label.toLowerCase()} aberta. O próximo capítulo é o seu.` : 'Próximas datas pelo WhatsApp.'}
+            </p>
+          </div>
+          <span aria-hidden className="hanko shrink-0">FELPS<br />INK</span>
+        </div>
         <a href="#orcamento" className="btn btn-primary mt-8 w-full sm:w-auto">
           Montar orçamento
           <ArrowRight />

@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { works, styleLabel, imgSrc, imgSrcSet, type Work } from '../data/works'
-import { Panel, workCaption, formatDate } from './Panel'
+import { formatDate } from './Panel'
+import { PageGrid } from './PageGrid'
+import { Folio, Spine } from './Manga'
+import { layouts, type Layout } from './layouts'
 
 type Filter = 'todos' | 'anime' | 'blackgrey' | 'fineline' | 'healed'
 
@@ -19,8 +22,17 @@ function matches(w: Work, f: Filter) {
   return w.styles.includes(f)
 }
 
-// Ritmo de página de mangá: um painel grande a cada sete, alternando o lado.
-const isBig = (i: number) => i % 7 === 0 || i % 7 === 4
+const cycle = ['top', 'left', 'right'] as const
+
+function paginate(list: Work[]) {
+  const pages: { layout: Layout; works: Work[] }[] = []
+  for (let i = 0, p = 0; i < list.length; i += 3, p++) {
+    const chunk = list.slice(i, i + 3)
+    const key = chunk.length === 3 ? cycle[p % 3] : chunk.length === 2 ? 'two' : 'one'
+    pages.push({ layout: layouts[key], works: chunk })
+  }
+  return pages
+}
 
 function withTransition(update: () => void) {
   const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown }
@@ -33,9 +45,11 @@ export function Gallery() {
   const [filter, setFilter] = useState<Filter>('todos')
   const [open, setOpen] = useState<Work | null>(null)
   const list = useMemo(() => works.filter((w) => matches(w, filter)), [filter])
+  const pages = useMemo(() => paginate(list), [list])
 
   return (
-    <section id="galeria" aria-labelledby="galeria-title" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
+    <section id="galeria" aria-labelledby="galeria-title" className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
+      <Spine n={1} title="Galeria" />
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <h2 id="galeria-title" className="text-section">Galeria</h2>
         <div role="group" aria-label="Filtrar por estilo" className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
@@ -60,22 +74,23 @@ export function Gallery() {
           <a className="text-paper underline" href="https://www.instagram.com/felps_ink/" target="_blank" rel="noreferrer">@felps_ink</a>.
         </p>
       ) : (
-        <ul className="mt-8 grid grid-flow-dense grid-cols-2 gap-x-1.5 gap-y-3 md:grid-cols-4">
-          {list.map((w, i) => (
-            <li key={w.id} className={isBig(i) ? 'col-span-2 row-span-2' : ''}>
-              <figure className="flex h-full flex-col">
-                <Panel
-                  work={w}
-                  className="aspect-[4/5] w-full"
-                  sizes="(min-width:768px) 25vw, 50vw"
-                  onOpen={() => withTransition(() => setOpen(w))}
-                  transitionName={open?.id === w.id ? undefined : `work-${w.id}`}
-                />
-                <figcaption className="caption mt-1.5 truncate">{workCaption(w)}</figcaption>
-              </figure>
+        <ol className="mt-10 grid gap-x-10 gap-y-12 md:grid-cols-2 md:gap-y-16">
+          {pages.map((page, p) => (
+            <li key={page.works.map((w) => w.id).join()} className="page" aria-label={`Página ${p + 1}`}>
+              <PageGrid
+                layout={page.layout}
+                works={page.works}
+                sizes="(min-width:768px) 30vw, 70vw"
+                onOpen={(w) => withTransition(() => setOpen(w))}
+                transitionFor={(w) => (open?.id === w.id ? undefined : `work-${w.id}`)}
+              />
+              <p className={`caption absolute bottom-0 truncate ${p % 2 ? 'right-12 left-0 text-left' : 'right-0 left-12 text-right'}`}>
+                {page.works.map((w) => w.title).join(' / ')}
+              </p>
+              <Folio n={p + 1} side={p % 2 ? 'right' : 'left'} />
             </li>
           ))}
-        </ul>
+        </ol>
       )}
 
       {open && <Lightbox work={open} onClose={() => withTransition(() => setOpen(null))} />}
