@@ -69,6 +69,7 @@ export function Gallery() {
                   className="aspect-[4/5] w-full"
                   sizes="(min-width:768px) 25vw, 50vw"
                   onOpen={() => withTransition(() => setOpen(w))}
+                  transitionName={open?.id === w.id ? undefined : `work-${w.id}`}
                 />
                 <figcaption className="caption mt-1.5 truncate">{workCaption(w)}</figcaption>
               </figure>

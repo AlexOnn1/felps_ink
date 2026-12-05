@@ -18,9 +18,11 @@ type Props = {
   sizes?: string
   priority?: boolean
   onOpen?: () => void
+  /** Nome da view transition; some quando o lightbox deste trabalho está aberto. */
+  transitionName?: string
 }
 
-export function Panel({ work, className = '', sizes = '50vw', priority, onOpen }: Props) {
+export function Panel({ work, className = '', sizes = '50vw', priority, onOpen, transitionName }: Props) {
   const { ref, hidden } = useReveal<HTMLDivElement>()
   const cover = work.slides[0]
   const label = `Tatuagem de ${work.title} (${work.series})`
@@ -43,7 +45,7 @@ export function Panel({ work, className = '', sizes = '50vw', priority, onOpen }
       ref={ref}
       data-hidden={hidden}
       className={`wipe panel group ${className}`}
-      style={{ viewTransitionName: onOpen ? `work-${work.id}` : undefined }}
+      style={{ viewTransitionName: transitionName }}
     >
       {onOpen ? (
         <button type="button" onClick={onOpen} className="block size-full cursor-zoom-in" aria-label={`Ampliar: ${label}`}>
