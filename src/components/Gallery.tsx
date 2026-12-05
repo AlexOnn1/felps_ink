@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { works, styleLabel, type Work } from '../data/works'
+import { works, styleLabel, imgSrc, imgSrcSet, type Work } from '../data/works'
 import { Panel, workCaption, formatDate } from './Panel'
 
 type Filter = 'todos' | 'anime' | 'blackgrey' | 'fineline' | 'healed'
@@ -16,7 +16,7 @@ const filters: { id: Filter; label: string }[] = [
 function matches(w: Work, f: Filter) {
   if (f === 'todos') return true
   if (f === 'healed') return w.healed === true
-  return w.style === f
+  return w.styles.includes(f)
 }
 
 // Ritmo de página de mangá: um painel grande a cada sete, alternando o lado.
@@ -56,7 +56,7 @@ export function Gallery() {
 
       {list.length === 0 ? (
         <p className="mt-10 max-w-md text-muted">
-          Ainda não há trabalhos marcados nesta categoria. Enquanto isso, veja tudo no{' '}
+          As fotos de tatuagens cicatrizadas ficam no destaque Healed do{' '}
           <a className="text-paper underline" href="https://www.instagram.com/felps_ink/" target="_blank" rel="noreferrer">@felps_ink</a>.
         </p>
       ) : (
@@ -70,7 +70,7 @@ export function Gallery() {
                   sizes="(min-width:768px) 25vw, 50vw"
                   onOpen={() => withTransition(() => setOpen(w))}
                 />
-                <figcaption className="caption mt-1.5 truncate">{workCaption(w, works.indexOf(w))}</figcaption>
+                <figcaption className="caption mt-1.5 truncate">{workCaption(w)}</figcaption>
               </figure>
             </li>
           ))}
@@ -84,6 +84,8 @@ export function Gallery() {
 
 function Lightbox({ work, onClose }: { work: Work; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
+  const [i, setI] = useState(0)
+  const total = work.slides.length
 
   useEffect(() => {
     const d = ref.current
@@ -91,11 +93,14 @@ function Lightbox({ work, onClose }: { work: Work; onClose: () => void }) {
     return () => d?.close()
   }, [])
 
+  const go = (d: number) => setI((v) => (v + d + total) % total)
+
   const rows: [string, string][] = [
-    ['Estilo', work.style ? styleLabel[work.style] : 'A confirmar'],
-    ['Local', work.bodyPart || 'A confirmar'],
-    ['Estado', work.healed === undefined ? 'A confirmar' : work.healed ? 'Cicatrizada' : 'Recém-feita'],
-    ['Publicado', formatDate(work.date)],
+    ['Obra', work.series],
+    ['Estilo', work.styles.map((s) => styleLabel[s]).join(' · ')],
+    ['Local', work.bodyPart || 'Não informado'],
+    ...(work.date ? [['Publicado', formatDate(work.date)] as [string, string]] : []),
+    ...(work.note ? [['Destaque', work.note] as [string, string]] : []),
   ]
 
   return (
@@ -103,25 +108,36 @@ function Lightbox({ work, onClose }: { work: Work; onClose: () => void }) {
       ref={ref}
       onCancel={(e) => { e.preventDefault(); onClose() }}
       onClick={(e) => { if (e.target === ref.current) onClose() }}
-      aria-label="Detalhes do trabalho"
-      className="m-auto max-h-dvh w-full max-w-5xl bg-transparent p-0 text-paper backdrop:bg-obsidian/94"
+      onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }}
+      aria-label={`${work.title}, ficha técnica`}
+      className="m-auto max-h-dvh w-full max-w-5xl overflow-y-auto bg-transparent p-0 text-paper backdrop:bg-obsidian/95"
     >
       <div className="grid gap-px bg-line md:grid-cols-[3fr_2fr]">
-        <div className="panel aspect-[4/5] max-h-[78dvh] w-full" style={{ viewTransitionName: `work-${work.id}` }}>
-          {work.src ? (
-            <img src={work.src} alt={work.title || 'Tatuagem'} className="size-full object-contain" />
-          ) : (
-            <div className="grid size-full place-items-center"><span className="caption">Foto pendente</span></div>
+        <div className="panel relative aspect-[4/5] max-h-[80dvh] w-full bg-obsidian" style={{ viewTransitionName: `work-${work.id}` }}>
+          <img
+            key={work.slides[i]}
+            src={imgSrc(work.slides[i], 1200)}
+            srcSet={imgSrcSet(work.slides[i])}
+            sizes="(min-width:768px) 60vw, 100vw"
+            alt={`${work.title}, foto ${i + 1} de ${total}`}
+            className="size-full object-contain"
+          />
+          {total > 1 && (
+            <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-2">
+              <button type="button" onClick={() => go(-1)} className="caption bg-obsidian/80 px-3 py-2 text-paper hover:bg-obsidian" aria-label="Foto anterior">Ant.</button>
+              <span className="caption bg-obsidian/80 px-2 py-1 text-paper">{String(i + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
+              <button type="button" onClick={() => go(1)} className="caption bg-obsidian/80 px-3 py-2 text-paper hover:bg-obsidian" aria-label="Próxima foto">Próx.</button>
+            </div>
           )}
         </div>
         <div className="flex flex-col bg-surface p-5">
-          <p className="caption text-paper">Ficha técnica</p>
-          <h3 className="mt-3 text-2xl">{work.title || 'Título a confirmar'}</h3>
+          <p className="caption">Ficha técnica</p>
+          <h3 className="mt-3 text-3xl">{work.title}</h3>
           <dl className="mt-5 divide-y divide-line border-y border-line">
             {rows.map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 py-2.5 text-sm">
                 <dt className="caption">{k}</dt>
-                <dd>{v}</dd>
+                <dd className="text-right">{v}</dd>
               </div>
             ))}
           </dl>

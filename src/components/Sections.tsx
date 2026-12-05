@@ -3,8 +3,8 @@ import { testimonials, works } from '../data/works'
 import { Panel } from './Panel'
 
 export function Healed() {
-  const healed = works.filter((w) => w.healed)
-  const shown = healed.length ? healed.slice(0, 3) : works.slice(3, 6)
+  const shown = works.filter((w) => w.healed).slice(0, 3)
+  if (!shown.length) return null
   return (
     <section aria-labelledby="healed-title" className="border-t border-line">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:py-24">

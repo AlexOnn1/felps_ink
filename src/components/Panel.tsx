@@ -1,15 +1,15 @@
 import type { Work } from '../data/works'
-import { styleLabel } from '../data/works'
+import { imgSrc, imgSrcSet, styleLabel } from '../data/works'
 import { useReveal } from './useReveal'
 
 export function workCaption(work: Work, index?: number) {
   const parts = [
-    index !== undefined ? String(index + 1).padStart(2, '0') : null,
-    work.style ? styleLabel[work.style] : 'Estilo a confirmar',
+    work.title,
+    work.styles.includes('blackgrey') ? styleLabel.blackgrey : work.styles.includes('fineline') ? styleLabel.fineline : styleLabel[work.styles[0]],
     work.bodyPart || null,
-    work.healed === undefined ? null : work.healed ? 'Healed' : 'Fresh',
   ].filter(Boolean)
-  return parts.join(' · ').replace(/^(\d\d) · /, '$1 // ')
+  const num = index !== undefined ? String(index + 1).padStart(2, '0') + ' // ' : ''
+  return num + parts.join(' · ')
 }
 
 type Props = {
@@ -20,28 +20,22 @@ type Props = {
   onOpen?: () => void
 }
 
-export function Panel({ work, className = '', sizes, priority, onOpen }: Props) {
+export function Panel({ work, className = '', sizes = '50vw', priority, onOpen }: Props) {
   const { ref, hidden } = useReveal<HTMLDivElement>()
-  const label = work.title || `Tatuagem publicada em ${formatDate(work.date)}`
+  const cover = work.slides[0]
+  const label = `Tatuagem de ${work.title} (${work.series})`
 
-  const body = work.src ? (
+  const body = (
     <img
-      src={work.src}
-      alt={label}
+      src={imgSrc(cover)}
+      srcSet={imgSrcSet(cover)}
       sizes={sizes}
+      alt={label}
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : 'auto'}
       decoding="async"
-      className="size-full object-cover"
+      className="size-full object-cover transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:scale-[1.02]"
     />
-  ) : (
-    <div className="grid size-full place-items-center bg-surface">
-      <span className="caption text-center">
-        Foto pendente
-        <br />
-        <span className="text-paper/40">4:5</span>
-      </span>
-    </div>
   )
 
   return (
@@ -52,12 +46,7 @@ export function Panel({ work, className = '', sizes, priority, onOpen }: Props) 
       style={{ viewTransitionName: onOpen ? `work-${work.id}` : undefined }}
     >
       {onOpen ? (
-        <button
-          type="button"
-          onClick={onOpen}
-          className="block size-full cursor-zoom-in"
-          aria-label={`Ampliar: ${label}`}
-        >
+        <button type="button" onClick={onOpen} className="block size-full cursor-zoom-in" aria-label={`Ampliar: ${label}`}>
           {body}
         </button>
       ) : (
@@ -68,9 +57,5 @@ export function Panel({ work, className = '', sizes, priority, onOpen }: Props) 
 }
 
 export function formatDate(iso: string) {
-  return new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  })
+  return new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' })
 }

@@ -3,7 +3,7 @@ import { works } from '../data/works'
 import { Panel } from './Panel'
 
 export function Hero() {
-  const [a, b, c] = works
+  const [a, b, c] = [works[0], works[2], works[1]]
   return (
     <section id="topo" aria-labelledby="hero-title" className="mx-auto max-w-7xl px-4 pt-4 pb-14 sm:px-6 lg:grid lg:grid-cols-12 lg:gap-10 lg:pt-12 lg:pb-24">
       {/* Página de mangá: um painel alto + dois empilhados */}
