@@ -1,6 +1,10 @@
+@import "@fontsource/shippori-mincho-b1/500.css";
+@import "@fontsource/shippori-mincho-b1/800.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
 
-/* Tokens da direção de arte (ver CLAUDE.md). Fontes definidas na etapa 2. */
+/* Tokens da direção de arte (ver CLAUDE.md). */
 @theme {
   --color-obsidian: #09090b;
   --color-surface: #111114;
@@ -9,19 +13,118 @@
   --color-muted: #8e8b86;
   --color-crimson: #c81e2b;
   --color-line: rgb(242 238 231 / 0.1);
+  --color-line-strong: rgb(242 238 231 / 0.22);
+
+  --font-display: "Shippori Mincho B1", "Times New Roman", serif;
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
   --radius-panel: 2px;
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html {
-  background: var(--color-obsidian);
-  color: var(--color-paper);
-  color-scheme: dark;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  html {
+    background: var(--color-obsidian);
+    color: var(--color-paper);
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+    scrollbar-color: #2a2a2f var(--color-obsidian);
+  }
+
+  ::selection {
+    background: var(--color-paper);
+    color: var(--color-obsidian);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-paper);
+    outline-offset: 3px;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  p { text-wrap: pretty; }
+
+  a { text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+
+  input, select, textarea, button { font: inherit; color: inherit; caret-color: var(--color-crimson); }
+}
+
+@layer components {
+  /* Painel de mangá: moldura fina, canto quase reto, nada de sombra. */
+  .panel {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+  }
+
+  /* Legenda técnica em mono: dados reais, não enfeite. */
+  .caption {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0 1.25rem;
+    border-radius: var(--radius-panel);
+    font-weight: 500;
+    transition: transform 160ms var(--ease-out-quint), background-color 160ms var(--ease-out-quint), border-color 160ms var(--ease-out-quint);
+  }
+  .btn:active { transform: scale(0.97); }
+
+  .btn-primary {
+    background: var(--color-paper);
+    color: var(--color-obsidian);
+    box-shadow: inset 0 -2px 0 var(--color-crimson);
+  }
+  .btn-primary:hover { background: #fffaf2; }
+
+  .btn-ghost {
+    border: 1px solid var(--color-line-strong);
+  }
+  .btn-ghost:hover { border-color: var(--color-paper); }
+}
+
+/* Revelação seca: um corte de painel por elemento, uma vez. */
+@media (prefers-reduced-motion: no-preference) {
+  .wipe {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 420ms var(--ease-out-quint);
+  }
+  .wipe[data-hidden="true"] {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: 260ms;
+  animation-timing-function: var(--ease-out-quint);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
