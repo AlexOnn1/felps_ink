@@ -55,7 +55,7 @@
 
   p { text-wrap: pretty; }
 
-  a { text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+  a { text-underline-offset: 0.25em; text-decoration-thickness: from-font; }
 
   input, select, textarea, button { font: inherit; color: inherit; caret-color: var(--color-crimson); }
 }
@@ -94,12 +94,65 @@
   }
   .btn:active { transform: scale(0.97); }
 
+  .btn { text-box: trim-both cap alphabetic; }
+
   .btn-primary {
     background: var(--color-paper);
     color: var(--color-obsidian);
     box-shadow: inset 0 -2px 0 var(--color-crimson);
   }
   .btn-primary:hover { background: #fffaf2; }
+
+  .link-quiet {
+    color: var(--color-muted);
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 0.3em;
+    transition: color 160ms var(--ease-out-quint), text-decoration-color 160ms var(--ease-out-quint);
+  }
+  .link-quiet:hover { color: var(--color-paper); text-decoration-color: var(--color-paper); }
+
+  /* Escala tipográfica: display editorial, títulos de seção. */
+  .text-display {
+    font-size: clamp(3rem, 2rem + 4.5vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+  }
+  .text-section {
+    font-size: clamp(2.25rem, 1.75rem + 2vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  /* Página de mangá do hero: calha em diagonal entre o painel grande e a coluna. */
+  .manga-page {
+    --slant: 1.75rem;
+    --gutter: 6px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: var(--gutter);
+  }
+  .manga-page > .manga-main {
+    grid-row: span 2;
+    aspect-ratio: 4 / 5;
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+    border: 0;
+  }
+  .manga-page > .manga-top,
+  .manga-page > .manga-bottom {
+    position: relative;
+    min-height: 0;
+    margin-left: calc(-1 * var(--slant));
+    border: 0;
+  }
+  .manga-page > .manga-top img,
+  .manga-page > .manga-bottom img {
+    position: absolute;
+    inset: 0;
+  }
+  .manga-page > .manga-top { clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, calc(var(--slant) / 2) 100%); }
+  .manga-page > .manga-bottom { clip-path: polygon(calc(var(--slant) / 2) 0, 100% 0, 100% 100%, 0 100%); }
 
   .btn-ghost {
     border: 1px solid var(--color-line-strong);

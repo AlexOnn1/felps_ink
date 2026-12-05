@@ -1,6 +1,6 @@
 export function Header() {
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-obsidian/92 backdrop-blur-sm">
+    <header className="sticky top-0 z-30 border-b border-line bg-obsidian">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
         <a href="#topo" className="font-display text-lg font-extrabold tracking-[0.18em]">
           FELPS INK

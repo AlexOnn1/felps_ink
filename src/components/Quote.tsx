@@ -1,5 +1,6 @@
 import { useId, useMemo, useState } from 'react'
 import { site, whatsappLink } from '../data/site'
+import { ArrowRight } from './Icons'
 
 const styles = ['Anime', 'Black & Grey', 'Fineline', 'Ainda não sei']
 const parts = ['Antebraço', 'Braço', 'Perna', 'Panturrilha', 'Costas', 'Costela', 'Outro']
@@ -40,9 +41,9 @@ export function Quote() {
 
   return (
     <section id="orcamento" aria-labelledby="orcamento-title" className="border-t border-line bg-surface">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:py-24">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:py-28">
         <div className="lg:col-span-4">
-          <h2 id="orcamento-title" className="text-4xl sm:text-5xl">Monte seu orçamento</h2>
+          <h2 id="orcamento-title" className="text-section">Monte seu orçamento</h2>
           <p className="mt-4 max-w-sm leading-relaxed text-muted">
             O valor depende do tamanho, do nível de detalhe e do local do corpo. Escolha as opções e a mensagem já chega pronta no WhatsApp.
           </p>
@@ -58,7 +59,7 @@ export function Quote() {
               value={idea}
               onChange={(e) => setIdea(e.target.value)}
               placeholder="Ex.: Guts, Berserk, cena do eclipse"
-              className="h-12 w-full border border-line bg-obsidian px-3.5 placeholder:text-muted focus:border-paper focus:outline-none"
+              className="h-12 w-full border border-line bg-obsidian px-3.5 text-base placeholder:text-muted focus:border-paper focus:outline-none"
             />
           </div>
           <Choice name="local" legend="Parte do corpo" options={parts} value={part} onChange={setPart} />
@@ -85,6 +86,7 @@ export function Quote() {
           <pre className="flex-1 whitespace-pre-wrap border border-line bg-obsidian p-4 font-sans text-sm leading-relaxed text-muted">{message}</pre>
           <a href={whatsappLink(message)} target="_blank" rel="noreferrer" className="btn btn-primary mt-3 w-full">
             Enviar no WhatsApp
+            <ArrowRight />
           </a>
         </div>
       </div>

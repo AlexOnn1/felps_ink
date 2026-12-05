@@ -35,9 +35,9 @@ export function Gallery() {
   const list = useMemo(() => works.filter((w) => matches(w, filter)), [filter])
 
   return (
-    <section id="galeria" aria-labelledby="galeria-title" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+    <section id="galeria" aria-labelledby="galeria-title" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <h2 id="galeria-title" className="text-4xl sm:text-5xl">Galeria</h2>
+        <h2 id="galeria-title" className="text-section">Galeria</h2>
         <div role="group" aria-label="Filtrar por estilo" className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
           {filters.map((f) => (
             <button
