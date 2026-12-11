@@ -298,6 +298,14 @@ export function Footer() {
             ))}
           </ul>
         </div>
+
+        <p className="mt-8 text-sm text-muted">
+          Desenvolvido por{' '}
+          <a href="https://alexon.dev" target="_blank" rel="noopener" className="credit inline-flex min-h-11 items-center gap-1 font-medium text-paper/70 sm:min-h-0">
+            AlexOn Dev
+            <ArrowUpRight />
+          </a>
+        </p>
       </div>
     </footer>
   )
