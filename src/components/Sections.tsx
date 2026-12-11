@@ -1,8 +1,8 @@
-import { site } from '../data/site'
+import { site, whatsappLink } from '../data/site'
 import { testimonials, works } from '../data/works'
 import { Panel } from './Panel'
 import type React from 'react'
-import { ArrowRight, Plus } from './Icons'
+import { ArrowRight, ArrowUpRight, Plus } from './Icons'
 import { Balloon, Spine } from './Manga'
 
 export function Healed() {
@@ -30,7 +30,7 @@ export function Healed() {
 const steps = [
   ['Orçamento', 'Você manda estilo, personagem, local e tamanho pelo WhatsApp, com as referências que tiver.'],
   ['Desenho', 'Felps cria a arte em cima da referência e ajusta ao corpo antes da sessão.'],
-  ['Sessão', 'Data marcada pelo ' + site.booking.handle + '. Chegue alimentado e hidratado.'],
+  ['Sessão', 'No estúdio na Ponta Verde, com data marcada pelo ' + site.booking.handle + '. Chegue alimentado e hidratado.'],
   ['Cicatrização', 'Você leva as orientações de cuidado e pode mandar foto para acompanhamento.'],
 ]
 
@@ -129,6 +129,7 @@ const faq = [
   ['Quanto custa?', 'Depende do tamanho, do detalhe e do local. Monte o orçamento acima e o valor vem pelo WhatsApp.'],
   ['Posso levar o meu personagem?', 'Sim. Mande a referência da cena ou do personagem; o desenho é adaptado ao seu corpo.'],
   ['Como cuido depois?', 'Lave com sabonete neutro, seque sem esfregar e use a pomada indicada em camada fina. Nada de sol, piscina ou mar até cicatrizar.'],
+  ['Onde fica o estúdio?', `${site.address.street}, ${site.address.district}. Seg a sex das 10h às 18h e sábado das 10h às 14h, sempre com hora marcada.`],
   ['Quanto tempo para cicatrizar?', 'A pele costuma fechar em algumas semanas. Se algo parecer fora do normal, mande foto pelo WhatsApp.'],
 ]
 
@@ -158,9 +159,9 @@ export function Footer() {
   const links: [string, string][] = [
     ['Instagram ' + site.instagram.handle, site.instagram.url],
     ['Reservas ' + site.booking.handle, site.booking.url],
-    ['Como chegar', site.maps],
+    ['TikTok ' + site.tiktok.handle, site.tiktok.url],
+    ['Telegram', site.telegram.url],
     ['Avaliações no Google', site.googleReviews],
-    ['Todos os links', site.linktree],
   ]
   return (
     <footer className="border-t border-line">
@@ -178,7 +179,41 @@ export function Footer() {
           Montar orçamento
           <ArrowRight />
         </a>
-        <div className="mt-20 flex flex-col gap-6 border-t border-line pt-6 md:flex-row md:items-baseline md:justify-between">
+
+        <div className="mt-20 grid gap-px border border-line bg-line sm:grid-cols-3">
+          <address className="flex flex-col gap-3 bg-obsidian p-5 not-italic sm:p-6">
+            <p className="label">Estúdio</p>
+            <p className="leading-relaxed">
+              {site.address.street}<br />
+              {site.address.district}<br />
+              <span className="text-muted">CEP {site.address.zip}</span>
+            </p>
+            <a href={site.maps} target="_blank" rel="noreferrer" className="link-quiet mt-auto inline-flex min-h-11 items-center gap-1.5 text-sm">
+              Como chegar <ArrowUpRight />
+            </a>
+          </address>
+          <div className="flex flex-col gap-3 bg-obsidian p-5 sm:p-6">
+            <p className="label">Horário</p>
+            <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5">
+              {site.hours.map(([d, h]) => (
+                <div key={d} className="contents">
+                  <dt className="text-muted">{d}</dt>
+                  <dd className="tabular-nums">{h}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="caption mt-auto pt-2">Sessões com hora marcada</p>
+          </div>
+          <div className="flex flex-col gap-3 bg-obsidian p-5 sm:p-6">
+            <p className="label">Contato</p>
+            <a href={whatsappLink('Oi, Felps! Vim pelo site.')} target="_blank" rel="noreferrer" className="text-lg tabular-nums underline-offset-4 hover:underline">
+              WhatsApp {site.phone}
+            </a>
+            <p className="text-sm leading-relaxed text-muted">Para orçamento, use o formulário acima: a mensagem já sai com estilo, local e tamanho.</p>
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-6 border-t border-line pt-6 md:flex-row md:items-baseline md:justify-between">
           <p className="caption">Felps Ink · Anime tattoo · {site.city}</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-0 text-sm sm:gap-y-2">
             {links.map(([label, href]) => (

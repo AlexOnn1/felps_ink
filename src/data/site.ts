@@ -1,4 +1,5 @@
-// Fatos reais, tirados do Instagram e do Linktree do Felps (05/12/2026).
+// Fatos reais, tirados do Instagram (05/12/2026), do Linktree e da ficha do Google Maps
+// que o Linktree aponta (11/12/2026).
 // Nada aqui pode ser inventado: números, depoimentos e preços só entram com fonte.
 export const site = {
   name: 'Felps Ink',
@@ -11,8 +12,22 @@ export const site = {
   linktree: 'https://linktr.ee/Felps_ink',
   googleReviews: 'https://g.page/r/CVa-VUlaTPSoEBM/review',
   maps: 'https://maps.app.goo.gl/xXiNuxsozqC9vUyg7',
-  // TODO(Alex): número de WhatsApp com DDI e DDD, só dígitos. Ex.: 5582999999999
-  whatsapp: '',
+  // Ficha do Google: nota e nº de avaliações conferidos em 11/12/2026. Atualizar antes de enviar.
+  google: { rating: '5,0', reviews: 491 },
+  whatsapp: '5582988949137',
+  phone: '(82) 98894-9137',
+  tiktok: { handle: '@felps.ink', url: 'https://www.tiktok.com/@felps.ink' },
+  telegram: { handle: 'Felps_Ink', url: 'https://t.me/Felps_Ink' },
+  address: {
+    street: 'R. Eng. Mário de Gusmão, 90 · Sala 810',
+    district: 'Ponta Verde, Maceió - AL',
+    zip: '57035-000',
+  },
+  hours: [
+    ['Seg a sex', '10h às 18h'],
+    ['Sábado', '10h às 14h'],
+    ['Domingo', 'Fechado'],
+  ],
 } as const
 
 export function whatsappLink(text: string) {
