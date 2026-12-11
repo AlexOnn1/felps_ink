@@ -29,7 +29,7 @@ export function cornerVars(c: Corners = {}): CSSProperties {
 /** Lombada vertical com o número e o nome do capítulo. */
 export function Spine({ n }: { n: number }) {
   return (
-    <p aria-hidden className="spine caption">
+    <p aria-hidden data-reveal="rise" className="spine caption">
       Cap. {String(n).padStart(2, '0')}
     </p>
   )

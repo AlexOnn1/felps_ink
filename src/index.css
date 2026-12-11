@@ -291,16 +291,135 @@
   .btn-ghost:hover { border-color: var(--color-paper); }
 }
 
-/* Revelação seca: um corte de painel por elemento, uma vez. */
+/* ---------- Motion: scroll e entrada ----------
+   Seco e rápido, como corte de lâmina e virada de página. Só transform, opacity e clip-path.
+   O estado "out" só existe quando o JS marcou o elemento abaixo da dobra (useScrollReveal).
+   Recortes escondidos deixam 2px de área (com opacity 0): o IntersectionObserver considera o
+   clip-path do próprio elemento e nunca dispararia com área zero. */
+
+/* Foto dentro do quadro: escala base (folga para o parallax), zoom curto no hover. */
+.panel-img {
+  --s: 1;
+  scale: var(--s);
+  transition: scale 700ms var(--ease-out-quint);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .panel-img { scale: calc(var(--s) * 1.03); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .wipe {
-    clip-path: inset(0 0 0 0);
-    transition: clip-path 420ms var(--ease-out-quint);
+  [data-rv] { transition-delay: var(--rv-d, 0ms); }
+
+  /* Quadro: lâmina diagonal da esquerda para a direita; a foto assenta enquanto entra. */
+  [data-reveal="panel"][data-rv] {
+    clip-path: polygon(0 0, 115% 0, 100% 100%, -15% 100%);
+    transition-property: clip-path, opacity;
+    transition-duration: 720ms, 160ms;
+    transition-timing-function: var(--ease-out-quint);
   }
-  .wipe[data-hidden="true"] {
-    clip-path: inset(0 0 100% 0);
+  [data-reveal="panel"][data-rv="out"] { clip-path: polygon(0 0, 2px 0, calc(2px - 15%) 100%, -15% 100%); opacity: 0; }
+  [data-rv="out"] .panel-img { scale: calc(var(--s) * 1.12); }
+
+  /* Título: corte horizontal, com um passo curto para a direita. */
+  [data-reveal="cut"][data-rv] {
+    clip-path: inset(-0.25em -0.1em -0.25em -0.1em);
+    translate: 0 0;
+    transition-property: clip-path, translate, opacity;
+    transition-duration: 680ms, 680ms, 160ms;
+    transition-timing-function: var(--ease-out-quint);
+  }
+  [data-reveal="cut"][data-rv="out"] { clip-path: inset(-0.25em calc(100% - 2px) -0.25em -0.1em); translate: -0.25em 0; opacity: 0; }
+
+  /* Texto e blocos: sobe pouco e aparece. */
+  [data-reveal="rise"][data-rv] {
+    transition-property: opacity, translate;
+    transition-duration: 520ms;
+    transition-timing-function: var(--ease-out-quint);
+  }
+  [data-reveal="rise"][data-rv="out"] { opacity: 0; translate: 0 16px; }
+
+  /* 4-koma: cada quadro desce como a leitura, de cima para baixo. */
+  [data-reveal="koma"][data-rv] {
+    clip-path: inset(0);
+    transition: clip-path 640ms var(--ease-out-quint) var(--rv-d, 0ms), opacity 160ms linear var(--rv-d, 0ms);
+  }
+  [data-reveal="koma"][data-rv="out"] { clip-path: inset(0 0 calc(100% - 2px) 0); opacity: 0; }
+
+  /* Balão: abre a partir do rabicho. */
+  [data-reveal="pop"][data-rv] {
+    transform-origin: 0 40%;
+    transition-property: opacity, scale;
+    transition-duration: 360ms;
+    transition-timing-function: var(--ease-out-quint);
+  }
+  [data-reveal="pop"][data-rv="out"] { opacity: 0; scale: 0.94; }
+
+  /* Hanko: carimbada seca no fim do volume. */
+  [data-reveal="stamp"][data-rv] {
+    transition: opacity 120ms linear 260ms, scale 280ms var(--ease-out-quint) 260ms;
+  }
+  [data-reveal="stamp"][data-rv="out"] { opacity: 0; scale: 1.5; }
+
+  /* Capa: entrada única ao abrir o site, curta e sem bloquear o clique. */
+  .intro { animation: intro-rise 560ms var(--ease-out-quint) both; animation-delay: calc(var(--i, 0) * 80ms + 80ms); }
+  .intro-line { display: block; }
+  .intro-line > span {
+    display: inline-block;
+    animation: intro-line 680ms var(--ease-out-quint) both;
+    animation-delay: calc(var(--i, 0) * 80ms + 40ms);
+  }
+  .hero-cover [data-reveal="panel"] {
+    animation: blade 760ms var(--ease-out-quint) both;
+    animation-delay: calc(var(--rv-d, 0ms) + 120ms);
+  }
+
+  /* Parallax curto da foto no quadro e linhas de impacto que avançam ao sair da capa. */
+  @supports (animation-timeline: view()) {
+    .panel-img {
+      --s: 1.07;
+      animation: plx linear both;
+      animation-timeline: view();
+    }
+    .hero-lines {
+      transform-origin: 62% 34%;
+      animation: lines-out linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
   }
 }
+
+@keyframes intro-rise { from { opacity: 0; translate: 0 14px; } }
+@keyframes intro-line {
+  from { clip-path: inset(-0.2em -0.1em 100% -0.1em); translate: 0 0.35em; }
+  to { clip-path: inset(-0.2em -0.1em -0.2em -0.1em); translate: 0 0; }
+}
+@keyframes blade {
+  from { clip-path: polygon(0 0, 0 0, -15% 100%, -15% 100%); }
+  to { clip-path: polygon(0 0, 115% 0, 100% 100%, -15% 100%); }
+}
+@keyframes plx {
+  from { translate: 0 -3%; }
+  to { translate: 0 3%; }
+}
+@keyframes lines-out {
+  to { scale: 1.3; opacity: 0.2; }
+}
+
+/* Progresso de leitura: um fio vermelho sob o cabeçalho. */
+.scroll-progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--color-crimson);
+  transform-origin: 0 50%;
+  scale: 0 1;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { animation: progress linear both; animation-timeline: scroll(root); }
+}
+@keyframes progress { to { scale: 1 1; } }
 
 ::view-transition-group(*) {
   animation-duration: 260ms;

@@ -51,6 +51,7 @@ export function Process() {
         {steps.map(([title, text], i) => (
           <li
             key={title}
+            data-reveal="koma"
             className="tone flex min-h-44 flex-col justify-between gap-6 border-2 border-paper p-4 sm:p-5"
             style={{ '--tone-alpha': tones[i] } as React.CSSProperties}
           >
@@ -82,7 +83,7 @@ export function Testimonials() {
               <li key={t.workId}>
                 <figure className="grid grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] items-start gap-5 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:items-center sm:gap-6">
                   {work && <Panel work={work} className="aspect-[4/5]" sizes="(min-width:768px) 20vw, 40vw" />}
-                  <div>
+                  <div data-reveal="pop" style={{ '--rv-d': '160ms' } as React.CSSProperties}>
                     <Balloon as="blockquote" shape="box" tail="left" className="!px-4 !py-3 text-base leading-snug font-medium sm:!px-6 sm:!py-5 sm:text-[1.0625rem]">
                       {t.quote}
                     </Balloon>
@@ -140,8 +141,8 @@ export function Care() {
         <Spine n={6} />
         <h2 id="cuidados-title" className="text-section lg:col-span-4">Dúvidas e cuidados</h2>
         <div className="border-t border-line lg:col-span-8">
-          {faq.map(([q, a]) => (
-            <details key={q} className="group border-b border-line">
+          {faq.map(([q, a], i) => (
+            <details key={q} data-reveal="rise" style={{ '--rv-d': `${i * 60}ms` } as React.CSSProperties} className="group border-b border-line">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold tracking-[-0.015em] [&::-webkit-details-marker]:hidden">
                 {q}
                 <Plus className="size-4 shrink-0 text-muted transition-transform duration-200 ease-[var(--ease-out-quint)] group-open:rotate-45" />
@@ -168,19 +169,19 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 pt-20 pb-10 sm:px-6 lg:pt-28">
         <div className="flex flex-col-reverse items-start gap-6 sm:flex-row sm:justify-between">
           <div>
-            <p className="font-display text-[clamp(4rem,2rem+9vw,10rem)] leading-[0.9] font-extrabold tracking-[-0.02em]">Continua...</p>
-            <p className="mt-4 text-xl text-muted">
+            <p data-reveal="cut" className="font-display text-[clamp(4rem,2rem+9vw,10rem)] leading-[0.9] font-extrabold tracking-[-0.02em]">Continua...</p>
+            <p data-reveal="rise" style={{ '--rv-d': '120ms' } as React.CSSProperties} className="mt-4 text-xl text-muted">
               {site.agenda.open ? `Agenda de ${site.agenda.label.toLowerCase()} aberta. O próximo capítulo é o seu.` : 'Próximas datas pelo WhatsApp.'}
             </p>
           </div>
-          <span aria-hidden className="hanko shrink-0">FELPS<br />INK</span>
+          <span aria-hidden data-reveal="stamp" className="hanko shrink-0">FELPS<br />INK</span>
         </div>
         <a href="#orcamento" className="btn btn-primary mt-8 w-full sm:w-auto">
           Montar orçamento
           <ArrowRight />
         </a>
 
-        <div className="mt-20 grid gap-px border border-line bg-line sm:grid-cols-3">
+        <div data-reveal="rise" className="mt-20 grid gap-px border border-line bg-line sm:grid-cols-3">
           <address className="flex flex-col gap-3 bg-obsidian p-5 not-italic sm:p-6">
             <p className="label">Estúdio</p>
             <p className="leading-relaxed">

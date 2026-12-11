@@ -1,3 +1,4 @@
+import type React from 'react'
 import { site } from '../data/site'
 import { works, imgSrc, imgSrcSet } from '../data/works'
 import { ArrowUpRight } from './Icons'
@@ -16,7 +17,7 @@ export function Proof() {
   return (
     <section aria-label="Reconhecimento" className="mx-auto max-w-7xl px-4 sm:px-6">
       <div className="proof-strip">
-        <figure className="proof-text">
+        <figure data-reveal="panel" className="proof-text">
           <div className="ink">
             <div className="ink-fill flex flex-col justify-between gap-10 bg-obsidian p-6 sm:p-8 lg:p-10">
               <div>
@@ -47,7 +48,7 @@ export function Proof() {
           </div>
         </figure>
 
-        <a href={award.instagram} target="_blank" rel="noreferrer" className="proof-photo group" aria-label={`${award.title}, ${award.note}. Ver no Instagram`}>
+        <a href={award.instagram} target="_blank" rel="noreferrer" data-reveal="panel" style={{ '--rv-d': '140ms' } as React.CSSProperties} className="proof-photo group" aria-label={`${award.title}, ${award.note}. Ver no Instagram`}>
           <div className="ink">
             <div className="ink-fill">
               <img
@@ -57,7 +58,7 @@ export function Proof() {
                 alt={`Tatuagem de ${award.title} (${award.series})`}
                 loading="lazy"
                 decoding="async"
-                className="size-full object-cover transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:scale-[1.02]"
+                className="panel-img size-full object-cover"
               />
               <p className="narration absolute bottom-4 left-4 flex items-center gap-2 text-base font-semibold">
                 Premiado na Expo Tattoo Milênio

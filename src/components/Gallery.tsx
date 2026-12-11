@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import type React from 'react'
 import { site } from '../data/site'
 import { flushSync } from 'react-dom'
 import { works, styleLabel, imgSrc, imgSrcSet, type Work } from '../data/works'
@@ -75,7 +76,7 @@ export function Gallery() {
           <h2 id="galeria-title" className="text-section">Galeria</h2>
           <p className="caption mt-2" aria-live="polite">{String(list.length).padStart(2, '0')} / {String(works.length).padStart(2, '0')} trabalhos</p>
         </div>
-        <div role="group" aria-label="Filtrar por estilo" className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+        <div role="group" aria-label="Filtrar por estilo" data-reveal="rise" style={{ '--rv-d': '120ms' } as React.CSSProperties} className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
           {available.map((f) => (
             <button
               key={f.id}
@@ -102,7 +103,7 @@ export function Gallery() {
               onOpen={(w) => withTransition(() => setOpen(w))}
               transitionFor={(w) => (open?.id === w.id ? undefined : `work-${w.id}`)}
             />
-            <div className="flex items-start gap-4">
+            <div data-reveal="rise" style={{ '--rv-d': '220ms' } as React.CSSProperties} className="flex items-start gap-4">
               <ul className="grid flex-1 grid-cols-3 gap-3">
                 {page.works.map((w) => (
                   <li key={w.id} className="min-w-0">

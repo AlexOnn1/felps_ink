@@ -1,3 +1,4 @@
+import type React from 'react'
 import type { Work } from '../data/works'
 import { Panel } from './Panel'
 import { S, type Layout } from './layouts'
@@ -24,7 +25,7 @@ export function PageGrid({ layout, works, sizes, priority, onOpen, transitionFor
             key={w.id}
             work={w}
             corners={slot.corners}
-            style={{ gridArea: slot.area, marginTop: slot.mt ? -S : 0, marginLeft: slot.ml ? -S : 0 }}
+            style={{ gridArea: slot.area, marginTop: slot.mt ? -S : 0, marginLeft: slot.ml ? -S : 0, '--rv-d': `${[0, 110, 190][i] ?? 0}ms` } as React.CSSProperties}
             sizes={sizes}
             priority={priority}
             onOpen={onOpen ? () => onOpen(w) : undefined}

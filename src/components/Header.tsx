@@ -14,6 +14,7 @@ export function Header() {
           </a>
         </nav>
       </div>
+      <span aria-hidden className="scroll-progress" />
     </header>
   )
 }
