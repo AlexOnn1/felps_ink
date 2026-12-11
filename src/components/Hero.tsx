@@ -2,13 +2,17 @@ import type React from 'react'
 import { site } from '../data/site'
 import { works } from '../data/works'
 import { ArrowRight } from './Icons'
-import { Folio, SpeedLines } from './Manga'
+import { Folio, Sfx, SpeedLines } from './Manga'
 import { PageGrid } from './PageGrid'
 import { layouts } from './layouts'
 
+/** Mikasa, Luffy Gear 4 e Gohan SSJ2: três obras diferentes na capa. */
+const coverIds = ['DYPjU1CuACB', 'DKpOvKXRBiX', 'DbEIvFkFtMT']
+
 /** Capa do volume: página dupla, quadros à direita e página de título à esquerda. */
 export function Hero() {
-  const cover = [works[0], works[2], works[1]]
+  // Peças que não aparecem em outras seções (galeria abre com outras, depoimentos e Sobre têm as suas).
+  const cover = coverIds.map((id) => works.find((w) => w.id === id)!).filter(Boolean)
   return (
     <section id="topo" aria-labelledby="hero-title" className="mx-auto grid max-w-7xl gap-6 px-4 pt-4 pb-16 sm:px-6 lg:h-[min(calc(100svh-4rem),58rem)] lg:min-h-[38rem] lg:grid-cols-2 lg:gap-10 lg:pt-8 lg:pb-8">
       <div className="hero-cover relative order-2 aspect-[4/5] lg:aspect-auto lg:pb-7">
@@ -19,6 +23,7 @@ export function Hero() {
       <div className="relative order-1 lg:pb-7">
         <div className="relative flex h-full flex-col justify-end overflow-hidden border-2 border-paper p-5 pt-6 sm:p-8 lg:p-10">
           <SpeedLines cx={62} cy={34} count={110} className="hero-lines text-paper/[0.09]" />
+          <Sfx text="ゴゴゴ" reveal={false} className="hero-sfx absolute top-4 right-4 sm:top-6 sm:right-6" />
           <div className="relative">
             {site.agenda.open && (
               <p style={{ '--i': 0 } as React.CSSProperties} className="intro narration label mb-5 inline-flex items-center gap-2 lg:mb-6"><span aria-hidden className="status-dot" />Agenda de {site.agenda.label.toLowerCase()} aberta</p>

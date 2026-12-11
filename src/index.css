@@ -288,6 +288,36 @@
   .btn-ghost {
     border: 1px solid var(--color-line-strong);
   }
+
+  /* SFX de mangá: katakana vertical só no traço, sem fonte extra (usa a japonesa do sistema). */
+  .sfx {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+    font-weight: 900;
+    line-height: 0.9;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(242 238 231 / 0.32);
+    user-select: none;
+  }
+  .sfx > span { display: block; }
+  .sfx > span:nth-child(2) { translate: -0.12em 0; rotate: 6deg; }
+  .sfx > span:nth-child(3) { translate: 0.08em 0; rotate: -4deg; }
+  .hero-sfx { font-size: clamp(2.25rem, 1.5rem + 3vw, 4.5rem); }
+  .proof-sfx { font-size: clamp(3rem, 2rem + 3vw, 5.5rem); -webkit-text-stroke-color: rgb(242 238 231 / 0.22); rotate: -8deg; }
+
+  /* A lombada é girada 180°; o kanji gira de volta para ficar em pé, lido de cima para baixo. */
+  .spine-kanji {
+    display: inline-block;
+    rotate: 180deg;
+    margin-inline-start: 0.875rem;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif;
+    font-size: 0.9375rem;
+    letter-spacing: 0.2em;
+    color: var(--color-paper);
+  }
   .btn-ghost:hover { border-color: var(--color-paper); }
 }
 
@@ -322,13 +352,64 @@
 
   /* Título: corte horizontal, com um passo curto para a direita. */
   [data-reveal="cut"][data-rv] {
-    clip-path: inset(-0.25em -0.1em -0.25em -0.1em);
+    clip-path: inset(-60% -40% -60% -40%);
     translate: 0 0;
     transition-property: clip-path, translate, opacity;
     transition-duration: 680ms, 680ms, 160ms;
     transition-timing-function: var(--ease-out-quint);
   }
   [data-reveal="cut"][data-rv="out"] { clip-path: inset(-0.25em calc(100% - 2px) -0.25em -0.1em); translate: -0.25em 0; opacity: 0; }
+
+  /* Quadro de impacto (集中線): linhas de concentração piscam atrás do título quando ele corta. */
+  [data-reveal="cut"][data-rv] { position: relative; isolation: isolate; }
+  [data-reveal="cut"][data-rv]::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -55% -35%;
+    pointer-events: none;
+    background: repeating-conic-gradient(from 3deg at 22% 50%, rgb(242 238 231 / 0.5) 0deg 0.7deg, transparent 0.7deg 5deg);
+    mask-image: radial-gradient(ellipse 60% 55% at 22% 50%, transparent 30%, #000 75%);
+    opacity: 0;
+  }
+  [data-reveal="cut"][data-rv="in"]::before { animation: impact 760ms var(--ease-out-quint) var(--rv-d, 0ms) both; }
+
+  /* Páginas da galeria: viram a partir da lombada, como num tankōbon aberto. */
+  [data-reveal="page"][data-rv] {
+    transform-origin: 100% 50%;
+    transition-property: opacity, transform;
+    transition-duration: 220ms, 760ms;
+    transition-timing-function: linear, var(--ease-out-quint);
+  }
+  [data-reveal="page"][data-side="right"][data-rv] { transform-origin: 0% 50%; }
+  [data-reveal="page"][data-rv="out"] { opacity: 0; transform: perspective(1400px) rotateY(-16deg) translateX(-24px); }
+  [data-reveal="page"][data-side="right"][data-rv="out"] { transform: perspective(1400px) rotateY(16deg) translateX(24px); }
+  /* Dentro da página que vira, o quadro não corta: a retícula é que sai de cima da foto. */
+  .page [data-reveal="panel"][data-rv="out"] { clip-path: polygon(0 0, 115% 0, 100% 100%, -15% 100%); opacity: 1; }
+  .page [data-reveal="panel"][data-rv]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-color: var(--color-surface);
+    background-image: radial-gradient(circle at center, rgb(242 238 231 / 0.4) 1.1px, transparent 1.5px);
+    background-size: 6px 6px;
+    translate: 101% 0;
+  }
+  .page [data-reveal="panel"][data-rv="out"]::after { translate: 0 0; }
+  .page [data-reveal="panel"][data-rv="in"]::after { animation: tone-peel 820ms var(--ease-out-quint) calc(var(--rv-d, 0ms) + 260ms) both; }
+
+  /* Lombada: o kanji do capítulo desce primeiro, o número vem depois. */
+  [data-reveal="spine"][data-rv] { transition: opacity 400ms var(--ease-out-quint), translate 600ms var(--ease-out-quint); }
+  [data-reveal="spine"][data-rv="out"] { opacity: 0; translate: 0 -24px; }
+
+  /* SFX: cada caractere carimba em sequência. */
+  [data-reveal="sfx"][data-rv] > span {
+    transition: opacity 120ms linear, scale 320ms var(--ease-out-quint), rotate 320ms var(--ease-out-quint);
+    transition-delay: calc(var(--k, 0) * 90ms + 200ms);
+  }
+  [data-reveal="sfx"][data-rv="out"] > span { opacity: 0; scale: 1.7; rotate: -12deg; }
+  .hero-sfx > span { animation: sfx-in 380ms var(--ease-out-quint) both; animation-delay: calc(var(--k, 0) * 110ms + 420ms); }
 
   /* Texto e blocos: sobe pouco e aparece. */
   [data-reveal="rise"][data-rv] {
@@ -389,6 +470,18 @@
   }
 }
 
+@keyframes impact {
+  0% { opacity: 0; scale: 1.18; }
+  35% { opacity: 0.22; }
+  100% { opacity: 0; scale: 1; }
+}
+@keyframes tone-peel {
+  from { translate: 0 0; }
+  to { translate: 101% 0; }
+}
+@keyframes sfx-in {
+  from { opacity: 0; scale: 1.7; rotate: -12deg; }
+}
 @keyframes intro-rise { from { opacity: 0; translate: 0 14px; } }
 @keyframes intro-line {
   from { clip-path: inset(-0.2em -0.1em 100% -0.1em); translate: 0 0.35em; }

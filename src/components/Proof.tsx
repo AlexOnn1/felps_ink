@@ -2,6 +2,7 @@ import type React from 'react'
 import { site } from '../data/site'
 import { works, imgSrc, imgSrcSet } from '../data/works'
 import { ArrowUpRight } from './Icons'
+import { Sfx } from './Manga'
 
 /**
  * Faixa de reconhecimento como uma tira de dois quadros:
@@ -20,6 +21,7 @@ export function Proof() {
         <figure data-reveal="panel" className="proof-text">
           <div className="ink">
             <div className="ink-fill flex flex-col justify-between gap-10 bg-obsidian p-6 sm:p-8 lg:p-10">
+              <Sfx text="ドン" className="proof-sfx absolute right-6 bottom-6 hidden sm:flex lg:right-10 lg:bottom-10" />
               <div>
                 <blockquote className="font-display text-[clamp(2.75rem,1.5rem+4.5vw,5.25rem)] leading-[0.95] font-extrabold tracking-[-0.02em] text-balance">
                   {site.bioClaim}.
