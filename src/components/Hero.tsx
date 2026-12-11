@@ -14,7 +14,7 @@ export function Hero() {
   // Peças que não aparecem em outras seções (galeria abre com outras, depoimentos e Sobre têm as suas).
   const cover = coverIds.map((id) => works.find((w) => w.id === id)!).filter(Boolean)
   return (
-    <section id="topo" aria-labelledby="hero-title" className="mx-auto grid max-w-7xl gap-6 px-4 pt-4 pb-16 sm:px-6 lg:h-[min(calc(100svh-4rem),58rem)] lg:min-h-[38rem] lg:grid-cols-2 lg:gap-10 lg:pt-8 lg:pb-8">
+    <section id="topo" aria-labelledby="hero-title" className="mx-auto grid max-w-7xl gap-6 px-4 pt-4 pb-16 sm:px-6 lg:min-h-[max(38rem,min(calc(100svh-4rem),58rem))] lg:grid-cols-2 lg:gap-10 lg:pt-8 lg:pb-8">
       <div className="hero-cover relative order-2 aspect-[4/5] lg:aspect-auto lg:pb-7">
         <PageGrid layout={layouts.left} works={cover} priority sizes="(min-width:1024px) 40vw, 90vw" className="h-full" />
         <span className="hidden lg:inline"><Folio n={2} side="right" /></span>

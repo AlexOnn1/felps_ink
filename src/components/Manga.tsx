@@ -32,8 +32,8 @@ const kanji = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '�
 export function Spine({ n }: { n: number }) {
   return (
     <p aria-hidden data-reveal="spine" className="spine caption">
-      Cap. {String(n).padStart(2, '0')}
-      <span className="spine-kanji">第{kanji[n] ?? n}話</span>
+      <span className="spine-kanji">{['第', kanji[n] ?? String(n), '話'].map((c, i) => <span key={i}>{c}</span>)}</span>
+      <span className="spine-latin">Cap. {String(n).padStart(2, '0')}</span>
     </p>
   )
 }

@@ -115,7 +115,8 @@
 
   /* Escala tipográfica: display editorial, títulos de seção. */
   .text-display {
-    font-size: clamp(3.5rem, 2.25rem + 6.5vw, 8rem);
+    /* Também limitado pela altura: em telas baixas (notebook com zoom) a capa não estoura. */
+    font-size: min(clamp(3.5rem, 2.25rem + 6.5vw, 8rem), 15svh);
     line-height: 1;
     letter-spacing: -0.02em;
   }
@@ -196,10 +197,13 @@
       position: absolute;
       top: 5.5rem;
       left: -2.75rem;
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.875rem;
       white-space: nowrap;
     }
+    .spine-latin { flex: none; writing-mode: vertical-rl; transform: rotate(180deg); }
   }
 
   /* Retícula (screentone): pontos de meio-tom, densidade por variável. */
@@ -305,17 +309,20 @@
   .sfx > span { display: block; }
   .sfx > span:nth-child(2) { translate: -0.12em 0; rotate: 6deg; }
   .sfx > span:nth-child(3) { translate: 0.08em 0; rotate: -4deg; }
-  .hero-sfx { font-size: clamp(2.25rem, 1.5rem + 3vw, 4.5rem); }
+  .hero-sfx { font-size: clamp(2rem, 1.25rem + 2.5vw, 3.75rem); }
   .proof-sfx { font-size: clamp(3rem, 2rem + 3vw, 5.5rem); -webkit-text-stroke-color: rgb(242 238 231 / 0.22); rotate: -8deg; }
 
-  /* A lombada é girada 180°; o kanji gira de volta para ficar em pé, lido de cima para baixo. */
+  /* Kanji do capítulo em pé, lido de cima para baixo, acima do número. */
+  /* Um caractere por linha (sem writing-mode vertical, que depende das métricas verticais da fonte). */
   .spine-kanji {
-    display: inline-block;
-    rotate: 180deg;
-    margin-inline-start: 0.875rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: none;
+    line-height: 1.15;
     font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif;
     font-size: 0.9375rem;
-    letter-spacing: 0.2em;
+    text-transform: none;
     color: var(--color-paper);
   }
   .btn-ghost:hover { border-color: var(--color-paper); }
