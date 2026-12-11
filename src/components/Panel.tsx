@@ -1,7 +1,6 @@
 import type React from 'react'
 import type { Work } from '../data/works'
 import { imgSrc, imgSrcSet, styleLabel } from '../data/works'
-import { useReveal } from './useReveal'
 import { cornerVars, type Corners } from './Manga'
 
 export function workCaption(work: Work, index?: number) {
@@ -28,7 +27,6 @@ type Props = {
 }
 
 export function Panel({ work, className = '', sizes = '50vw', priority, onOpen, transitionName, corners, style }: Props) {
-  const { ref, hidden } = useReveal<HTMLDivElement>()
   const cover = work.slides[0]
   const label = `Tatuagem de ${work.title} (${work.series})`
 
@@ -41,12 +39,12 @@ export function Panel({ work, className = '', sizes = '50vw', priority, onOpen, 
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : 'auto'}
       decoding="async"
-      className="size-full object-cover transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:scale-[1.02]"
+      className="panel-img size-full object-cover"
     />
   )
 
   return (
-    <div ref={ref} data-hidden={hidden} className={`wipe relative ${className}`} style={style}>
+    <div data-reveal="panel" className={`relative ${className}`} style={style}>
       <div className="ink group" style={{ ...cornerVars(corners), viewTransitionName: transitionName }}>
         <div className="ink-fill">
           {onOpen ? (

@@ -1,3 +1,4 @@
+import type React from 'react'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { site, whatsappLink } from '../data/site'
 import { ArrowRight } from './Icons'
@@ -84,7 +85,7 @@ export function Quote() {
           </p>
         </div>
 
-        <form id="orcamento-form" className="grid scroll-mt-20 gap-7 lg:col-span-5" onSubmit={(e) => e.preventDefault()}>
+        <form id="orcamento-form" data-reveal="rise" style={{ '--rv-d': '120ms' } as React.CSSProperties} className="grid scroll-mt-20 gap-7 lg:col-span-5" onSubmit={(e) => e.preventDefault()}>
           <Choice name="estilo" legend="Estilo" options={styles} value={style} onChange={setStyle} />
           <div>
             <label htmlFor={ideaId} className="label mb-2.5 block">Personagem ou ideia</label>
@@ -122,7 +123,7 @@ export function Quote() {
           <Choice name="quando" legend="Quando quer tatuar" options={whens} value={when} onChange={setWhen} />
         </form>
 
-        <div className="flex flex-col lg:col-span-3">
+        <div data-reveal="rise" style={{ '--rv-d': '220ms' } as React.CSSProperties} className="flex flex-col lg:col-span-3">
           <p className="label mb-2.5">Prévia da mensagem</p>
           <Balloon as="pre" shape="box" tail="bottom-right" className="flex-1 font-sans text-[0.9375rem] leading-relaxed whitespace-pre-wrap">{message}</Balloon>
           <a href={whatsappLink(message)} target="_blank" rel="noreferrer" className="btn btn-primary mt-10 w-full">

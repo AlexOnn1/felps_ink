@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import type React from 'react'
 import { site } from '../data/site'
 import { flushSync } from 'react-dom'
 import { works, styleLabel, imgSrc, imgSrcSet, type Work } from '../data/works'
@@ -20,6 +21,31 @@ const filters: { id: Filter; label: string }[] = [
   { id: 'fineline', label: 'Fineline' },
   { id: 'healed', label: 'Cicatrizadas' },
 ]
+
+/**
+ * Ordem da galeria: alterna obras e séries e deixa para depois do "Ver mais" as peças
+ * que já aparecem na capa, no reconhecimento, e nos depoimentos, para a página
+ * não repetir a mesma tatuagem logo em seguida.
+ */
+const order = [
+  'DP9WYlhEYI5', // Levi
+  'DfkNNCjvVHE', // Itachi
+  'DVV84i1FkhV', // Gastly, Haunter e Gengar
+  'DDiNOz8Pghf', // Minato
+  'DV_ORfMli1S', // Gohan Beast
+  'DLS54WtJUrb', // Chopper
+  'DZ1DQLRFruO', // Hatake Kakashi
+  'DG8rGfHJCJB', // Mirai Trunks
+  'DTNtYozkU7F', // Braum
+  'DgdUnZOm6kt', // Kakashi, Jiraiya e Gojo
+  'DGl5zuzpAoM', // Meowth
+  'DF-1B3FJz1W', // Marca da Maldição
+  'DYuZKgBlFpg', // Gengar Nº094
+  // Já vistas em outras seções:
+  'DYPjU1CuACB', 'DKpOvKXRBiX', 'DbEIvFkFtMT', 'DUQunUBkRzF', 'DOMBW1OEbnW', 'DVRzBddEUTr', 'DVdn472lq7D',
+]
+const rank = (w: Work) => { const i = order.indexOf(w.id); return i < 0 ? order.length : i }
+const ordered = [...works].sort((a, b) => rank(a) - rank(b))
 
 function matches(w: Work, f: Filter) {
   if (f === 'todos') return true
@@ -51,7 +77,7 @@ export function Gallery() {
   const [open, setOpen] = useState<Work | null>(null)
   const [expanded, setExpanded] = useState(false)
   const listRef = useRef<HTMLOListElement>(null)
-  const list = useMemo(() => works.filter((w) => matches(w, filter)), [filter])
+  const list = useMemo(() => ordered.filter((w) => matches(w, filter)), [filter])
   const pages = useMemo(() => paginate(list), [list])
   const visible = expanded ? pages : pages.slice(0, INITIAL_PAGES)
   const hiddenCount = pages.slice(INITIAL_PAGES).reduce((n, p) => n + p.works.length, 0)
@@ -75,7 +101,7 @@ export function Gallery() {
           <h2 id="galeria-title" className="text-section">Galeria</h2>
           <p className="caption mt-2" aria-live="polite">{String(list.length).padStart(2, '0')} / {String(works.length).padStart(2, '0')} trabalhos</p>
         </div>
-        <div role="group" aria-label="Filtrar por estilo" className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+        <div role="group" aria-label="Filtrar por estilo" data-reveal="rise" style={{ '--rv-d': '120ms' } as React.CSSProperties} className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
           {available.map((f) => (
             <button
               key={f.id}
@@ -94,7 +120,7 @@ export function Gallery() {
 
       <ol ref={listRef} className="mt-10 grid gap-x-10 gap-y-12 md:grid-cols-2 md:gap-y-16">
         {visible.map((page, p) => (
-          <li key={page.works.map((w) => w.id).join()} className="page" aria-label={`Página ${p + 1}`}>
+          <li key={page.works.map((w) => w.id).join()} data-reveal="page" data-side={p % 2 ? 'right' : 'left'} className="page" aria-label={`Página ${p + 1}`}>
             <PageGrid
               layout={page.layout}
               works={page.works}
@@ -102,7 +128,7 @@ export function Gallery() {
               onOpen={(w) => withTransition(() => setOpen(w))}
               transitionFor={(w) => (open?.id === w.id ? undefined : `work-${w.id}`)}
             />
-            <div className="flex items-start gap-4">
+            <div data-reveal="rise" style={{ '--rv-d': '220ms' } as React.CSSProperties} className="flex items-start gap-4">
               <ul className="grid flex-1 grid-cols-3 gap-3">
                 {page.works.map((w) => (
                   <li key={w.id} className="min-w-0">

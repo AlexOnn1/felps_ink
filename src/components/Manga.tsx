@@ -27,11 +27,28 @@ export function cornerVars(c: Corners = {}): CSSProperties {
 }
 
 /** Lombada vertical com o número e o nome do capítulo. */
+const kanji = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十']
+
 export function Spine({ n }: { n: number }) {
   return (
-    <p aria-hidden className="spine caption">
-      Cap. {String(n).padStart(2, '0')}
+    <p aria-hidden data-reveal="spine" className="spine caption">
+      <span className="spine-kanji">{['第', kanji[n] ?? String(n), '話'].map((c, i) => <span key={i}>{c}</span>)}</span>
+      <span className="spine-latin">Cap. {String(n).padStart(2, '0')}</span>
     </p>
+  )
+}
+
+/**
+ * Onomatopeia de mangá (SFX) em katakana, só traço, decorativa.
+ * Cada caractere entra separado, como carimbo.
+ */
+export function Sfx({ text, className = '', reveal = true }: { text: string; className?: string; reveal?: boolean }) {
+  return (
+    <span aria-hidden data-reveal={reveal ? 'sfx' : undefined} className={`sfx ${className}`}>
+      {[...text].map((c, i) => (
+        <span key={i} style={{ '--k': i } as CSSProperties}>{c}</span>
+      ))}
+    </span>
   )
 }
 
