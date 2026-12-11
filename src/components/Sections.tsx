@@ -90,7 +90,7 @@ export function Testimonials() {
                       <span className="font-semibold">{t.author}</span>
                       <span className="text-muted">, cliente do {work?.title ?? 'post'}</span>
                       <br />
-                      <a href={t.url} target="_blank" rel="noreferrer" className="link-quiet inline-flex items-center gap-1">
+                      <a href={t.url} target="_blank" rel="noreferrer" className="link-quiet inline-flex min-h-11 items-center gap-1">
                         Ver no Instagram
                       </a>
                     </figcaption>
@@ -180,9 +180,9 @@ export function Footer() {
         </a>
         <div className="mt-20 flex flex-col gap-6 border-t border-line pt-6 md:flex-row md:items-baseline md:justify-between">
           <p className="caption">Felps Ink · Anime tattoo · {site.city}</p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          <ul className="flex flex-wrap gap-x-6 gap-y-0 text-sm sm:gap-y-2">
             {links.map(([label, href]) => (
-              <li key={href}><a href={href} target="_blank" rel="noreferrer" className="link-quiet no-underline hover:underline">{label}</a></li>
+              <li key={href}><a href={href} target="_blank" rel="noreferrer" className="link-quiet inline-flex min-h-11 items-center no-underline hover:underline sm:min-h-0">{label}</a></li>
             ))}
           </ul>
         </div>
