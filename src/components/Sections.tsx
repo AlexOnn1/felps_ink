@@ -106,20 +106,85 @@ export function Testimonials() {
   )
 }
 
+/** Quantos trabalhos do portfólio vêm de cada obra, das mais tatuadas para as menos. */
+function seriesCount() {
+  const count = new Map<string, number>()
+  for (const w of works) {
+    for (const name of w.series.split(' · ')) {
+      const key = name.replace(/ (Z|Super)$/, '')
+      count.set(key, (count.get(key) ?? 0) + 1)
+    }
+  }
+  return [...count].sort((a, b) => b[1] - a[1]).filter(([, n]) => n > 1)
+}
+
+/**
+ * Sobre como a página "perfil do autor" de um volume de mangá:
+ * quadro com uma peça assinatura, texto corrido curto, ficha técnica e o recado do autor em balão.
+ */
 export function About() {
+  const itachi = works.find((w) => w.id === 'DfkNNCjvVHE')
+  const top = seriesCount()
+  const sheet: [string, React.ReactNode][] = [
+    ['Estúdio', <>Ponta Verde, Maceió<br /><span className="text-muted">Sala 810, hora marcada</span></>],
+    ['No portfólio', top.map(([name, n]) => `${name} ${n}`).join(' · ')],
+    ['Google', <a href={site.googleReviews} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">{site.google.rating} em {site.google.reviews} avaliações</a>],
+    ['Prêmio', 'Gogeta vs Broly, Expo Tattoo Milênio'],
+  ]
   return (
     <section id="sobre" aria-labelledby="sobre-title" className="border-t border-line">
-      <div className="relative mx-auto grid max-w-7xl gap-8 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:py-28">
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:py-28">
         <Spine n={4} />
-        <h2 id="sobre-title" className="text-section lg:col-span-4">Felps</h2>
-        <div className="space-y-4 leading-relaxed text-muted lg:col-span-5">
-          <p>
-            Tatuador em {site.city}, especializado em anime e mangá. Trabalha com black &amp; grey e fineline, muitas vezes com detalhes em vermelho.
-          </p>
-          <p>
-            Flashes disponíveis e criações novas aparecem no{' '}
-            <a href={site.instagram.url} target="_blank" rel="noreferrer" className="text-paper underline">{site.instagram.handle}</a>.
-          </p>
+        <div className="lg:col-span-5">
+          <h2 id="sobre-title" className="text-section">Felps</h2>
+          {itachi && (
+            <figure className="mt-8 max-w-sm">
+              <Panel work={itachi} className="aspect-[4/5]" sizes="(min-width:1024px) 24rem, 80vw" corners={{ br: [24, 0] }} />
+              <figcaption className="mt-3 text-sm leading-relaxed text-muted">Itachi, antebraço. Preto e cinza com o vermelho só no corvo e no fundo.</figcaption>
+            </figure>
+          )}
+        </div>
+
+        <div className="lg:col-span-6 lg:col-start-7">
+          <div className="max-w-[58ch] space-y-5 text-lg leading-relaxed text-paper/90">
+            <p>
+              Se você quer o seu personagem na pele do jeito que ele aparece no mangá, é com o Felps. Ele atende numa sala na Ponta Verde e quase tudo que sai de lá é preto e cinza: traço limpo, sombra no pontilhado e o preto bem fechado.
+            </p>
+            <p>
+              O vermelho ele usa pouco, e é aí que ele pesa. Repara no sangue no rosto da Mikasa ou no corvo do Itachi dessa foto.
+            </p>
+            <p>
+              Tem peça grande também. O Gogeta vs Broly do Gaba foram 17 horas de máquina, e ele mesmo disse que foram as mais rápidas da vida. Essa tattoo levou prêmio na Expo Tattoo Milênio.
+            </p>
+          </div>
+
+          <dl className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2">
+            {sheet.map(([k, v]) => (
+              <div key={k} className="flex flex-col gap-1.5 bg-obsidian p-4">
+                <dt className="label text-muted">{k}</dt>
+                <dd className="leading-snug">{v}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <figure className="mt-12">
+            {site.authorNote ? (
+              <Balloon as="blockquote" shape="box" tail="bottom-left" className="max-w-[40ch] text-lg leading-snug font-medium">
+                {site.authorNote}
+              </Balloon>
+            ) : (
+              <div className="max-w-[40ch] rounded-[1.75rem] border-2 border-dashed border-paper/40 px-6 py-5 text-muted">
+                <p className="font-medium text-paper">Espaço para um recado do Felps</p>
+                <p className="mt-1 text-sm leading-relaxed">Uma ou duas frases dele, do jeito que ele fala: o primeiro personagem que tatuou, ou o que mais curte fazer.</p>
+              </div>
+            )}
+            <figcaption className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-1">
+              <span className="text-sm text-muted">Felps, {site.instagram.handle}</span>
+              <a href="#orcamento" className="link-quiet inline-flex min-h-11 items-center gap-1.5">
+                Manda teu personagem <ArrowRight />
+              </a>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

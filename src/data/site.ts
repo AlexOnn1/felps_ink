@@ -23,6 +23,9 @@ export const site = {
     district: 'Ponta Verde, Maceió - AL',
     zip: '57035-000',
   },
+  // Recado do Felps para a seção Sobre, com as palavras dele. Enquanto for null,
+  // o site mostra um espaço reservado (tracejado) para pedir a frase a ele.
+  authorNote: null as string | null,
   hours: [
     ['Seg a sex', '10h às 18h'],
     ['Sábado', '10h às 14h'],
