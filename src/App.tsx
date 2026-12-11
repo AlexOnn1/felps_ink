@@ -4,6 +4,7 @@ import { Proof } from './components/Proof'
 import { Gallery } from './components/Gallery'
 import { Healed, Process, Testimonials, About, Care, Footer } from './components/Sections'
 import { Quote } from './components/Quote'
+import { Dock } from './components/Dock'
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
         <Care />
       </main>
       <Footer />
+      <Dock />
     </>
   )
 }

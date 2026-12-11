@@ -10,32 +10,32 @@ export function Hero() {
   const cover = [works[0], works[2], works[1]]
   return (
     <section id="topo" aria-labelledby="hero-title" className="mx-auto grid max-w-7xl gap-6 px-4 pt-4 pb-16 sm:px-6 lg:h-[min(calc(100svh-4rem),58rem)] lg:min-h-[38rem] lg:grid-cols-2 lg:gap-10 lg:pt-8 lg:pb-8">
-      <div className="relative aspect-[4/5] lg:order-2 lg:aspect-auto lg:pb-7">
+      <div className="relative order-2 aspect-[4/5] lg:aspect-auto lg:pb-7">
         <PageGrid layout={layouts.left} works={cover} priority sizes="(min-width:1024px) 40vw, 90vw" className="h-full" />
         <span className="hidden lg:inline"><Folio n={2} side="right" /></span>
       </div>
 
-      <div className="relative lg:order-1 lg:pb-7">
-        <div className="relative flex h-full flex-col justify-end overflow-hidden border-2 border-paper p-5 sm:p-8 lg:p-10">
+      <div className="relative order-1 lg:pb-7">
+        <div className="relative flex h-full flex-col justify-end overflow-hidden border-2 border-paper p-5 pt-6 sm:p-8 lg:p-10">
           <SpeedLines cx={62} cy={34} count={110} className="text-paper/[0.09]" />
           <div className="relative">
             {site.agenda.open && (
-              <p className="narration label mb-6">Agenda de {site.agenda.label.toLowerCase()} aberta</p>
+              <p className="narration label mb-5 inline-flex items-center gap-2 lg:mb-6"><span aria-hidden className="status-dot" />Agenda de {site.agenda.label.toLowerCase()} aberta</p>
             )}
             <h1 id="hero-title" className="text-display">
               Anime tattoo
               <br />
               em Maceió.
             </h1>
-            <p className="mt-5 max-w-[36ch] text-lg leading-relaxed text-muted">
+            <p className="mt-4 max-w-[36ch] text-base leading-relaxed text-muted sm:mt-5 sm:text-lg">
               Personagens de mangá e anime em black &amp; grey, com o vermelho entrando só onde a cena pede.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-1 sm:mt-8">
               <a href="#orcamento" className="btn btn-primary w-full sm:w-auto">
                 Montar orçamento
                 <ArrowRight />
               </a>
-              <a href="#galeria" className="link-quiet">Ver os trabalhos</a>
+              <a href="#galeria" className="link-quiet inline-flex min-h-11 items-center">Ver os trabalhos</a>
             </div>
           </div>
         </div>

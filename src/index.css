@@ -115,7 +115,7 @@
 
   /* Escala tipográfica: display editorial, títulos de seção. */
   .text-display {
-    font-size: clamp(4rem, 2.5rem + 6.5vw, 8rem);
+    font-size: clamp(3.5rem, 2.25rem + 6.5vw, 8rem);
     line-height: 1;
     letter-spacing: -0.02em;
   }
@@ -252,6 +252,37 @@
     letter-spacing: 0.02em;
     text-align: center;
     transform: rotate(-4deg);
+  }
+
+  /* Ponto de status "agenda aberta": o único lugar onde o vermelho pulsa. */
+  .status-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--color-crimson);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .status-dot { animation: pulse-dot 2.4s var(--ease-out-quint) infinite; }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  /* Barra fixa de orçamento no celular. */
+  .dock {
+    transition: transform 220ms var(--ease-out-quint), opacity 220ms var(--ease-out-quint);
+  }
+  .dock[data-shown="false"] { transform: translateY(110%); opacity: 0; pointer-events: none; }
+
+  /* Destaque rápido do campo preenchido pela galeria. */
+  @media (prefers-reduced-motion: no-preference) {
+    .flash { animation: flash-field 900ms var(--ease-out-quint); }
+  }
+  @keyframes flash-field {
+    0% { border-color: var(--color-crimson); }
+    100% { border-color: var(--color-paper); }
   }
 
   .btn-ghost {
