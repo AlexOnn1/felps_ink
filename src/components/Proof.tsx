@@ -11,7 +11,7 @@ export function Proof() {
   const cover = award.slides[0]
   const links: [string, string, string][] = [
     [`${site.followers} seguidores`, `Instagram ${site.instagram.handle}`, site.instagram.url],
-    ['Avaliações no Google', 'Ler ou deixar a sua', site.googleReviews],
+    [`${site.google.rating} no Google`, `${site.google.reviews} avaliações · deixe a sua`, site.googleReviews],
   ]
   return (
     <section aria-label="Reconhecimento" className="mx-auto max-w-7xl px-4 sm:px-6">
