@@ -24,11 +24,12 @@ const filters: { id: Filter; label: string }[] = [
 
 /**
  * Ordem da galeria: alterna obras e séries e deixa para depois do "Ver mais" as peças
- * que já aparecem na capa, no reconhecimento, nos depoimentos e no Sobre, para a página
+ * que já aparecem na capa, no reconhecimento, e nos depoimentos, para a página
  * não repetir a mesma tatuagem logo em seguida.
  */
 const order = [
   'DP9WYlhEYI5', // Levi
+  'DfkNNCjvVHE', // Itachi
   'DVV84i1FkhV', // Gastly, Haunter e Gengar
   'DDiNOz8Pghf', // Minato
   'DV_ORfMli1S', // Gohan Beast
@@ -41,7 +42,7 @@ const order = [
   'DF-1B3FJz1W', // Marca da Maldição
   'DYuZKgBlFpg', // Gengar Nº094
   // Já vistas em outras seções:
-  'DYPjU1CuACB', 'DKpOvKXRBiX', 'DbEIvFkFtMT', 'DUQunUBkRzF', 'DOMBW1OEbnW', 'DVRzBddEUTr', 'DVdn472lq7D', 'DfkNNCjvVHE',
+  'DYPjU1CuACB', 'DKpOvKXRBiX', 'DbEIvFkFtMT', 'DUQunUBkRzF', 'DOMBW1OEbnW', 'DVRzBddEUTr', 'DVdn472lq7D',
 ]
 const rank = (w: Work) => { const i = order.indexOf(w.id); return i < 0 ? order.length : i }
 const ordered = [...works].sort((a, b) => rank(a) - rank(b))

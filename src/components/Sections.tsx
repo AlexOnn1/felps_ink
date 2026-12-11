@@ -3,7 +3,7 @@ import { testimonials, works } from '../data/works'
 import { Panel } from './Panel'
 import type React from 'react'
 import { ArrowRight, ArrowUpRight, Plus } from './Icons'
-import { Balloon, Spine } from './Manga'
+import { Balloon, Spine, cornerVars } from './Manga'
 
 export function Healed() {
   const shown = works.filter((w) => w.healed).slice(0, 3)
@@ -123,7 +123,6 @@ function seriesCount() {
  * quadro com uma peça assinatura, texto corrido curto, ficha técnica e o recado do autor em balão.
  */
 export function About() {
-  const itachi = works.find((w) => w.id === 'DfkNNCjvVHE')
   const top = seriesCount()
   const sheet: [string, React.ReactNode][] = [
     ['Estúdio', <>Ponta Verde, Maceió<br /><span className="text-muted">Sala 810, hora marcada</span></>],
@@ -137,12 +136,24 @@ export function About() {
         <Spine n={4} />
         <div className="lg:col-span-5">
           <h2 id="sobre-title" className="text-section">Felps</h2>
-          {itachi && (
-            <figure className="mt-8 max-w-sm">
-              <Panel work={itachi} className="aspect-[4/5]" sizes="(min-width:1024px) 24rem, 80vw" corners={{ br: [24, 0] }} />
-              <figcaption className="mt-3 text-sm leading-relaxed text-muted">Itachi, antebraço. Preto e cinza com o vermelho só no corvo e no fundo.</figcaption>
-            </figure>
-          )}
+          <figure className="mt-8 max-w-sm">
+            <div data-reveal="panel" className="relative aspect-[4/5]">
+              <div className="ink group" style={cornerVars({ br: [24, 0] })}>
+                <div className="ink-fill">
+                  <img
+                    src="/about/felps-estudio.webp"
+                    width={512}
+                    height={641}
+                    alt="Felps tatuando no estúdio, de máscara e luvas pretas, com a máquina na mão"
+                    loading="lazy"
+                    decoding="async"
+                    className="panel-img size-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+            <figcaption className="mt-3 text-sm leading-relaxed text-muted">Felps no estúdio, na Ponta Verde.</figcaption>
+          </figure>
         </div>
 
         <div className="lg:col-span-6 lg:col-start-7">
@@ -151,7 +162,7 @@ export function About() {
               Se você quer o seu personagem na pele do jeito que ele aparece no mangá, é com o Felps. Ele atende numa sala na Ponta Verde e quase tudo que sai de lá é preto e cinza: traço limpo, sombra no pontilhado e o preto bem fechado.
             </p>
             <p>
-              O vermelho ele usa pouco, e é aí que ele pesa. Repara no sangue no rosto da Mikasa ou no corvo do Itachi dessa foto.
+              O vermelho ele usa pouco, e é aí que ele pesa. Repara no sangue no rosto da Mikasa ou no corvo do Itachi, lá na galeria.
             </p>
             <p>
               Tem peça grande também. O Gogeta vs Broly do Gaba foram 17 horas de máquina, e ele mesmo disse que foram as mais rápidas da vida. Essa tattoo levou prêmio na Expo Tattoo Milênio.
