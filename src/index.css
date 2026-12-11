@@ -373,7 +373,7 @@
     content: "";
     position: absolute;
     z-index: -1;
-    inset: -55% -35%;
+    inset: -55% 0;
     pointer-events: none;
     background: repeating-conic-gradient(from 3deg at 22% 50%, rgb(242 238 231 / 0.5) 0deg 0.7deg, transparent 0.7deg 5deg);
     mask-image: radial-gradient(ellipse 60% 55% at 22% 50%, transparent 30%, #000 75%);
@@ -389,8 +389,8 @@
     transition-timing-function: linear, var(--ease-out-quint);
   }
   [data-reveal="page"][data-side="right"][data-rv] { transform-origin: 0% 50%; }
-  [data-reveal="page"][data-rv="out"] { opacity: 0; transform: perspective(1400px) rotateY(-16deg) translateX(-24px); }
-  [data-reveal="page"][data-side="right"][data-rv="out"] { transform: perspective(1400px) rotateY(16deg) translateX(24px); }
+  [data-reveal="page"][data-rv="out"] { opacity: 0; transform: perspective(1400px) rotateY(-16deg); }
+  [data-reveal="page"][data-side="right"][data-rv="out"] { transform: perspective(1400px) rotateY(16deg); }
   /* Dentro da página que vira, o quadro não corta: a retícula é que sai de cima da foto. */
   .page [data-reveal="panel"][data-rv="out"] { clip-path: polygon(0 0, 115% 0, 100% 100%, -15% 100%); opacity: 1; }
   .page [data-reveal="panel"][data-rv]::after {
@@ -401,9 +401,10 @@
     background-color: var(--color-surface);
     background-image: radial-gradient(circle at center, rgb(242 238 231 / 0.4) 1.1px, transparent 1.5px);
     background-size: 6px 6px;
-    translate: 101% 0;
+    /* Some com clip-path (não com translate): nada sai da caixa e a página não ganha rolagem lateral. */
+    clip-path: inset(0 0 0 100%);
   }
-  .page [data-reveal="panel"][data-rv="out"]::after { translate: 0 0; }
+  .page [data-reveal="panel"][data-rv="out"]::after { clip-path: inset(0); }
   .page [data-reveal="panel"][data-rv="in"]::after { animation: tone-peel 820ms var(--ease-out-quint) calc(var(--rv-d, 0ms) + 260ms) both; }
 
   /* Lombada: o kanji do capítulo desce primeiro, o número vem depois. */
@@ -478,13 +479,13 @@
 }
 
 @keyframes impact {
-  0% { opacity: 0; scale: 1.18; }
+  0% { opacity: 0; scale: 0.85; }
   35% { opacity: 0.22; }
   100% { opacity: 0; scale: 1; }
 }
 @keyframes tone-peel {
-  from { translate: 0 0; }
-  to { translate: 101% 0; }
+  from { clip-path: inset(0); }
+  to { clip-path: inset(0 0 0 100%); }
 }
 @keyframes sfx-in {
   from { opacity: 0; scale: 1.7; rotate: -12deg; }
